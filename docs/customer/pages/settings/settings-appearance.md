@@ -45,5 +45,4 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 
 - [Settings overview](./settings.md)
 - [Using the Dashboard](../../using-the-dashboard.md)
-- [Liquid Glass design system](../../../liquid-glass-design-system.md)
 - [Favorites](../core/favorites.md)

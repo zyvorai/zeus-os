@@ -1,8 +1,8 @@
 # Zeus OS REST API reference (OpenAPI)
 
 The API is described by an OpenAPI 3.0.3 document, served live at `GET /api/v1/openapi.json` (Swagger UI at
-`/api/v1/docs`) and checked in as [`docs/openapi.json`](../openapi.json). The typed Python and Go SDKs
-([`sdk/README.md`](../../sdk/README.md)) are generated from that file.
+`/api/v1/docs`) by your own installation. Download the document from the server you run, so that it matches its
+version. The spec file and SDKs are not published in this repository.
 
 ## How trustworthy is a schema?
 
@@ -44,53 +44,3 @@ Three security schemes, all carrying the same token: `bearerAuth` (`Authorizatio
 A token is a session token from login/OIDC/SAML, a per-user API token (`v9s_...`) or the deployment
 `ZEUS_OS_API_KEY`. Public endpoints (`/auth/config`, the login endpoints, `/health`, `/ready`) declare `security: []`.
 Every other operation lists a `401` response; errors are `{"error": "<message>"}` (`components/schemas/Error`).
-
-## Layers and files
-
-| Layer | File | Edited by |
-|---|---|---|
-| Derived operations + schemas | `web/src/routes/openapi/generated.json` | `python3 scripts/gen-openapi-paths.py --update` (never by hand) |
-| Curated summaries/tags | `web/src/routes/openapi/curated.rs` | by hand; only for real routes (unit test enforces it) |
-| Auth/health overlays | `web/src/routes/openapi/overlays.rs` | by hand; replaces derived bodies/responses |
-| Assembly + tests | `web/src/routes/openapi.rs` | by hand |
-| Served/checked-in rendering | `docs/openapi.json` | `ZEUS_OS_WRITE_OPENAPI=1 cargo test -p zeus-os-web --bins openapi_json_matches_checked_in_docs` |
-| Route inventory + coverage | `docs/openapi-paths.json`, `scripts/openapi-coverage-baseline.json` | `python3 scripts/gen-openapi-paths.py [--update]` |
-
-Curated entries only fill gaps: a curated summary/description/tag wins, but a curated generic
-`{"type":"object"}` body never replaces a derived typed schema.
-
-## Regenerating after you add or change a route
-
-```bash
-python3 scripts/gen-openapi-paths.py --update     # 1. re-derive generated.json, refresh baseline + route inventory
-ZEUS_OS_WRITE_OPENAPI=1 cargo test -p zeus-os-web --bins openapi_json_matches_checked_in_docs   # 2. docs/openapi.json
-python3 scripts/gen-sdks.py                       # 3. SDKs
-python3 scripts/gen-openapi-paths.py --check && python3 scripts/gen-sdks.py --check   # verify (CI)
-cargo test -p zeus-os-web --bins openapi          # spec validity tests
-```
-
-`--check` fails if documented/typed coverage fell below `scripts/openapi-coverage-baseline.json` or if
-`generated.json` is stale relative to the Rust sources. The `openapi` Rust tests fail if `docs/openapi.json` is stale.
-
-If a handler you add is `untyped`, give it a concrete `Json<YourStruct>` return type (with `Serialize`) rather than
-`Json<Value>`; that is the whole trick to a typed spec and typed SDKs.
-
-## What the Rust tests check
-
-`cargo test -p zeus-os-web --bins openapi` validates the served document: OpenAPI 3.0.3 structure, every `$ref`
-resolves, every `{param}` in a path is declared as a required path parameter (and no undeclared ones), every
-`operationId` is a unique identifier, no two paths are equivalent templates, every status key is valid, every security
-requirement names a defined scheme, every curated overlay describes a real route, and `docs/openapi.json` equals the
-served spec.
-
-## Using the API directly
-
-```bash
-TOKEN=$(curl -s -X POST http://localhost:5050/api/v1/auth/login -H 'content-type: application/json' \
-  -d '{"username":"admin","password":"..."}' | jq -r .token)
-curl -s -H "Authorization: Bearer $TOKEN" 'http://localhost:5050/api/v1/vms?page=1&per_page=20'
-curl -s -X POST -H "Authorization: Bearer $TOKEN" http://localhost:5050/api/v1/vms/prod/web-1/start
-```
-
-Generate a client in another language with any OpenAPI 3.0 generator pointed at `docs/openapi.json`; operation ids are
-snake_case handler names (they change only if a handler is renamed).

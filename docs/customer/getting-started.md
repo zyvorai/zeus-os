@@ -94,7 +94,7 @@ Guide: [Cost Intelligence](pages/cost/cost-intelligence.md)
 
 ## 5. Optional: TUI and CLI
 
-Same cluster, different surfaces:
+Same cluster, different surfaces. Neither is published as a download yet (see the [install guide](install.md#what-you-can-download-today)); these examples apply if you have received the binaries:
 
 ```bash
 # Terminal UI (k9s-style)
@@ -114,8 +114,8 @@ API: `/api/v1` on the same host as the dashboard. OpenAPI lives under **Develope
 | VM operator | [Page guides — Core](pages/README.md#core) |
 | Platform admin | [Admin basics](admin-basics.md) |
 | Security / network | [PacketWolf](pages/more/packetwolf.md) |
-| Full capability map | [Feature Guide](../zeus-os-customer-feature-guide.md) |
+| Full capability map | [Features](../FEATURES.md) |
 
 ---
 
-*If something fails at login or console, see [Troubleshooting](../handbook/troubleshooting.md).*
+*If something fails at login or console, check [Admin basics](admin-basics.md) or write to [sales@zyvor.dev](mailto:sales@zyvor.dev).*

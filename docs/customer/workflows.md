@@ -47,4 +47,4 @@ End-to-end jobs that span multiple pages. Use with the [page guides](pages/READM
 ## Related
 
 - [Getting Started](getting-started.md)
-- [Feature Guide](../zeus-os-customer-feature-guide.md)
+- [Features](../FEATURES.md)

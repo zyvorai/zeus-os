@@ -132,4 +132,4 @@ Regenerate: `node scripts/customer-docs/generate-page-index.mjs`
 
 - [Customer docs home](README.md)
 - [Page-by-page guides](pages/README.md)
-- [Feature Guide](../zeus-os-customer-feature-guide.md)
+- [Features](../FEATURES.md)

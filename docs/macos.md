@@ -2,8 +2,15 @@
 
 A native macOS client for a running Zeus OS server, built with SwiftUI. It uses the same REST API as the web dashboard, so it shows what the dashboard shows.
 
-- Requires macOS 27.
-- Signed with a Developer ID and notarized by Apple; open the DMG and drag Zeus to Applications.
+- Requires macOS 27, which runs on Apple silicon only; the app is an arm64 build.
+- **Download:** not attached to a release in this repository at present. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
+- Version 1.0.0 is signed with a Developer ID and notarized by Apple. Two limits of that build: it does not run in the App Sandbox, and it has no licence key screen.
+
+## Install, verify, remove
+
+Open the DMG and drag Zeus to Applications. If a checksum file comes with the DMG, check it first with `shasum -a 256 -c <checksum file>` in the same folder.
+
+To remove it, choose **Sign out and forget** in Settings for each saved server (this deletes the stored token), quit Zeus and move it from Applications to the Bin.
 
 ## Signing in
 

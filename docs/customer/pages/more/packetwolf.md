@@ -34,4 +34,3 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 - [Network Flow](../../PAGE_INDEX.md) — `/network-flow`
 - [Security](../security/security.md)
 - [Incidents](../observe/incidents.md)
-- Deep dive: [PACKETWOLF_VM_SHIELD.md](../../../PACKETWOLF_VM_SHIELD.md)

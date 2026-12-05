@@ -43,7 +43,7 @@
         <h1>Zeus <span>OS</span></h1>
         <div class="sub">Getting Started</div>
         <div class="tagline">Visual day-2 control plane for KubeVirt and Kubernetes</div>
-        <div class="badge">2026-10-21</div>
+        <div class="badge">2026-12-04</div>
         <div class="foot">zyvor.dev · Confidential — for licensed customers</div>
       </section>
 <main>
@@ -118,7 +118,7 @@
 <li><strong>Browse vs workbench</strong> — inventory lists are safe to explore; power actions live on the VM workbench so production VMs are harder to disrupt by accident.</li>
 <li><strong>Getting started checklist</strong> — first-time visitors see a banner on Home; click <strong>Getting started checklist</strong> (or <strong>Help → Getting Started</strong>) for a short, role-aware task list (admins get cluster/team setup, everyone else gets &quot;find/create a VM&quot;, &quot;open a console&quot;, &quot;check cost&quot;). Progress is saved to your account, so it follows you across devices and browsers — not just this one tab.</li>
 </ol>
-<p>See <a href="using-the-dashboard.md">Using the Dashboard</a> for navigation details.</p>
+<p>See Using the Dashboard for navigation details.</p>
 <h2>4. Your first five workflows</h2>
 <h3>A. Browse and power a VM</h3>
 <ol>
@@ -128,14 +128,14 @@
 <li>Use <strong>Start / Stop / Restart / Pause</strong> as needed.</li>
 <li>Confirm status updates in the inventory.</li>
 </ol>
-<p>Guide: <a href="pages/core/vms.md">Virtual Machines</a></p>
+<p>Guide: Virtual Machines</p>
 <h3>B. Open a live console</h3>
 <ol>
 <li>From a <strong>Running</strong> VM workbench, open <strong>Console → VNC</strong> (graphical) or <strong>Serial</strong> (text).</li>
 <li>VNC needs HTTPS. If the session is black, click <strong>Focus</strong> in the console toolbar.</li>
 <li>For RDP/SSH: use <strong>Remote access</strong> to expose a NodePort, then connect with your OS client (downloadable <code>.rdp</code> or <code>ssh</code> command). VNC remains the in-browser default.</li>
 </ol>
-<p>Guide: <a href="pages/consoles/overview.md">Consoles &amp; remote access</a></p>
+<p>Guide: Consoles &amp; remote access</p>
 <h3>C. Create a VM</h3>
 <ol>
 <li>Open <strong>VM setup</strong> → <code>/vm-setup</code> (or <code>/vms/new</code>).</li>
@@ -145,21 +145,21 @@ path (template IDs like <code>windows-11-enterprise</code>). Otherwise use Autou
 <li>Review disks, network, and namespace.</li>
 <li>Deploy — the VM appears under <code>/vms</code> (Kryton creates deep-link via <code>providerRef</code>).</li>
 </ol>
-<p>Guides: <a href="pages/core/vm-setup.md">Create a machine</a> · <a href="pages/cluster/windows-via-kryton.md">Windows via Kryton</a></p>
+<p>Guides: Create a machine · Windows via Kryton</p>
 <h3>D. Snapshot and restore</h3>
 <ol>
 <li><strong>Snapshot Manager</strong> → <code>/snapshot-manager</code> — take an on-demand or scheduled snapshot.</li>
 <li>To recover: <strong>Restore Wizard</strong> → <code>/restore-wizard</code> and follow the guided restore.</li>
 </ol>
-<p>Guide: <a href="pages/run/snapshots.md">Snapshots</a></p>
+<p>Guide: Snapshots</p>
 <h3>E. Cost check and rightsizing</h3>
 <ol>
 <li><strong>Cost Intelligence</strong> → <code>/cost-intelligence</code> — spend by VM / namespace.</li>
 <li><strong>Rightsizing</strong> → <code>/rightsizing</code> — idle / oversized recommendations.</li>
 </ol>
-<p>Guide: <a href="pages/cost/cost-intelligence.md">Cost Intelligence</a></p>
+<p>Guide: Cost Intelligence</p>
 <h2>5. Optional: TUI and CLI</h2>
-<p>Same cluster, different surfaces:</p>
+<p>Same cluster, different surfaces. Neither is published as a download yet (see the install guide); these examples apply if you have received the binaries:</p>
 <pre><code class="language-bash"># Terminal UI (k9s-style)
 zeus-os
 zeus-os production    # namespace filter
@@ -178,23 +178,23 @@ zeus-os-cli --help
 </thead>
 <tbody><tr>
 <td>VM operator</td>
-<td><a href="pages/README.md#core">Page guides — Core</a></td>
+<td>Page guides — Core</td>
 </tr>
 <tr>
 <td>Platform admin</td>
-<td><a href="admin-basics.md">Admin basics</a></td>
+<td>Admin basics</td>
 </tr>
 <tr>
 <td>Security / network</td>
-<td><a href="pages/more/packetwolf.md">PacketWolf</a></td>
+<td>PacketWolf</td>
 </tr>
 <tr>
 <td>Full capability map</td>
-<td><a href="../zeus-os-customer-feature-guide.md">Feature Guide</a></td>
+<td>Features</td>
 </tr>
 </tbody></table>
 <hr>
-<p><em>If something fails at login or console, see <a href="../handbook/troubleshooting.md">Troubleshooting</a>.</em></p>
+<p><em>If something fails at login or console, check Admin basics or write to <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</em></p>
 <hr>
 <p>How the Zeus OS web shell works — so page guides make sense.</p>
 <h2>Surfaces inside the browser</h2>
@@ -245,7 +245,7 @@ zeus-os-cli --help
 <ol>
 <li>Sidebar section (Core, Cluster, Observe, Run, Security, Cost, More).</li>
 <li>Command palette — type “packetwolf”, “velero”, “cost”, etc.</li>
-<li>This manual’s <a href="PAGE_INDEX.md">PAGE_INDEX.md</a> — every route with a one-line purpose.</li>
+<li>This manual’s PAGE_INDEX.md — every route with a one-line purpose.</li>
 <li>Favorites (<code>/favorites</code>) — pin pages you use daily.</li>
 </ol>
 <p>Every page guide includes <strong>Operate from the console (UX)</strong> — concrete clicks after you land on the route.</p>
@@ -322,60 +322,60 @@ zeus-os-cli --help
 <td>Optional LLM for wizards</td>
 </tr>
 </tbody></table>
-<p>Full admin env vars and production checklist: <a href="admin-basics.md">Admin basics</a> and <a href="../handbook/admin-configuration.md">Handbook — Admin</a>.</p>
+<p>Admin configuration: Admin basics.</p>
 <h2>Related</h2>
 <ul>
-<li><a href="getting-started.md">Getting Started</a></li>
-<li><a href="pages/README.md">Page-by-page guides</a></li>
+<li>Getting Started</li>
+<li>Page-by-page guides</li>
 </ul>
 <hr>
-<p>End-to-end jobs that span multiple pages. Use with the <a href="pages/README.md">page guides</a>.</p>
+<p>End-to-end jobs that span multiple pages. Use with the page guides.</p>
 <h2>Start-of-shift triage</h2>
 <ol>
-<li><a href="pages/core/home.md">Home</a> — scan pulse and the Attention teaser</li>
-<li><a href="pages/observe/attention.md">Attention</a> — ranked actions, Issue Stream, day-2 activity</li>
-<li><a href="pages/observe/incidents.md">Incidents</a> or <a href="pages/observe/system-health.md">System Health</a> — drill down when correlation or host health is needed</li>
-<li><a href="pages/core/vms.md">VMs</a> — act on VM-scoped recommended actions (guest agent, power, console)</li>
+<li>Home — scan pulse and the Attention teaser</li>
+<li>Attention — ranked actions, Issue Stream, day-2 activity</li>
+<li>Incidents or System Health — drill down when correlation or host health is needed</li>
+<li>VMs — act on VM-scoped recommended actions (guest agent, power, console)</li>
 </ol>
 <h2>Create → console → snapshot</h2>
 <ol>
-<li><a href="pages/core/vm-setup.md">VM setup</a> — <code>/vm-setup</code></li>
-<li>Wait until status is Running on <a href="pages/core/vms.md">VMs</a></li>
-<li>Open <a href="pages/core/vm-workbench.md">workbench</a> → <a href="pages/consoles/overview.md">Console</a></li>
-<li>Before changes: <a href="pages/run/snapshots.md">Snapshots</a></li>
+<li>VM setup — <code>/vm-setup</code></li>
+<li>Wait until status is Running on VMs</li>
+<li>Open workbench → Console</li>
+<li>Before changes: Snapshots</li>
 </ol>
 <h2>Maintain a node</h2>
 <ol>
-<li><a href="pages/cluster/nodes.md">Nodes</a> — identify the node</li>
-<li><a href="pages/run/migrations.md">Live Migrations</a> — evacuate VMs (dry-run first)</li>
+<li>Nodes — identify the node</li>
+<li>Live Migrations — evacuate VMs (dry-run first)</li>
 <li>Node Drain — <code>/node-drain</code></li>
-<li>Confirm <a href="pages/core/vmis.md">VM Instances</a> on remaining workers</li>
+<li>Confirm VM Instances on remaining workers</li>
 </ol>
 <h2>Contain a noisy or compromised VM</h2>
 <ol>
-<li><a href="pages/observe/incidents.md">Incidents</a> — open or create context</li>
-<li><a href="pages/more/packetwolf.md">PacketWolf</a> — dry-run then apply containment</li>
-<li><a href="pages/consoles/overview.md">Console</a> — inspect guest if needed</li>
+<li>Incidents — open or create context</li>
+<li>PacketWolf — dry-run then apply containment</li>
+<li>Console — inspect guest if needed</li>
 <li>Remove containment when resolved</li>
 </ol>
 <h2>Cost waste sweep</h2>
 <ol>
-<li><a href="pages/cost/cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="pages/cost/rightsizing.md">Rightsizing</a></li>
-<li>Apply safer shapes via workbench / <a href="pages/core/instance-types.md">instance types</a></li>
+<li>Cost Intelligence</li>
+<li>Rightsizing</li>
+<li>Apply safer shapes via workbench / instance types</li>
 <li>Re-check spend after metrics catch up</li>
 </ol>
 <h2>Backup before upgrade</h2>
 <ol>
-<li><a href="pages/run/snapshots.md">Snapshot Manager</a> and/or <a href="pages/run/velero.md">Velero</a></li>
-<li><a href="pages/run/backup-wizard.md">Backup Wizard</a> if you want a guided checklist</li>
+<li>Snapshot Manager and/or Velero</li>
+<li>Backup Wizard if you want a guided checklist</li>
 <li>Perform change</li>
 <li>Restore Wizard <code>/restore-wizard</code> only if needed</li>
 </ol>
 <h2>Related</h2>
 <ul>
-<li><a href="getting-started.md">Getting Started</a></li>
-<li><a href="../zeus-os-customer-feature-guide.md">Feature Guide</a></li>
+<li>Getting Started</li>
+<li>Features</li>
 </ul>
 
 </main>

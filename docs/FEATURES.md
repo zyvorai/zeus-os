@@ -20,6 +20,8 @@ Every feature in the current product, one by one: **146 features across 19 group
 - [16. Edge, Chaos, Performance & Platform Ops](#edge-chaos-performance--platform-ops)
 - [Also included](#also-included)
 
+<a id="vm-lifecycle--fleet-operations"></a>
+
 ## 1. VM Lifecycle & Fleet Operations
 
 _Create, run, migrate, and manage KubeVirt virtual machines at fleet scale without touching kubectl._
@@ -42,6 +44,8 @@ _Create, run, migrate, and manage KubeVirt virtual machines at fleet scale witho
 | **Windows via Kryton** | Optional Kryton REST catalog for Windows create + golden factory (12 dockur IDs); Zeus keeps day-2 VNC/native RDP/GuestKit. |
 | **Guest Intelligence** | Reads guest-agent data for OS, IPs, installed software, and in-guest state. |
 
+<a id="consoles--remote-access"></a>
+
 ## 2. Consoles & Remote Access
 
 _Live VNC, serial, terminal, RDP, and SSH access with real-time metrics — all in the browser._
@@ -55,6 +59,8 @@ _Live VNC, serial, terminal, RDP, and SSH access with real-time metrics — all 
 | **Live Console Metrics** | Real-time CPU, memory, disk, and network telemetry streamed alongside each console. |
 | **Console Session Recording & Sharing** | Record, replay, and share console sessions for training, audit, and collaboration. |
 | **In-Browser Terminal** | Cluster and pod terminal access with WebSocket-backed shells. |
+
+<a id="networking--packetwolf-vm-shield"></a>
 
 ## 3. Networking & PacketWolf VM Shield
 
@@ -75,6 +81,8 @@ _See exactly what a VM talks to and contain it in one click — kernel-native vi
 | **Host Networking (NMState)** | Declare NIC/bond/VLAN configuration for cluster nodes and see per-node apply status, via the kubernetes-nmstate operator. |
 | **DNS & IPAM** | Cluster DNS records and IP address management for VMs and services. |
 
+<a id="storage--data"></a>
+
 ## 4. Storage & Data
 
 _Manage DataVolumes, disks, PVCs, images, and storage migration for the whole VM estate._
@@ -90,6 +98,8 @@ _Manage DataVolumes, disks, PVCs, images, and storage migration for the whole VM
 | **Storage Intelligence** | Analytics on storage usage, waste, and growth trends with optimization hints. |
 | **Atlas Distributed Storage** | Read-only Ceph/NFS backend, cluster, and pool inventory proxied from Atlas (the Zyvor storage control plane), surfaced on the Storage page. |
 
+<a id="cost-finops--optimization"></a>
+
 ## 5. Cost, FinOps & Optimization
 
 _Per-VM cost visibility, waste detection, forecasting, chargeback, and rightsizing._
@@ -104,6 +114,8 @@ _Per-VM cost visibility, waste detection, forecasting, chargeback, and rightsizi
 | **Spot & Savings Advisor** | Identifies spot and savings-plan opportunities for eligible workloads. |
 | **Optimization Center** | Consolidated hub of cost, capacity, and performance optimization recommendations. |
 | **Cost Estimator** | Pre-deployment cost estimation for planned VMs and workloads. |
+
+<a id="capacity-autoscaling--placement"></a>
 
 ## 6. Capacity, Autoscaling & Placement
 
@@ -122,6 +134,8 @@ _Plan headroom, schedule smartly, and scale nodes, pods, and VMs automatically._
 | **Manual Node Fencing** | Force-remediate a node you have confirmed dead out of band: cordon it and force-delete its VM instances so KubeVirt reschedules them elsewhere. Needs an explicit opt-in and a "node is dead" confirmation, and refuses on any node still reporting Ready. |
 | **GPU & Device Plugins** | Manage GPU dashboards, device plugins, and hardware device attachment, including a vGPU mediated-device profile picker with a manual-resource fallback when no GPU hardware is present. |
 
+<a id="observability-topology--time-machine"></a>
+
 ## 7. Observability, Topology & Time Machine
 
 _Topology maps, distributed tracing, logs, metrics, and point-in-time cluster history._
@@ -138,6 +152,8 @@ _Topology maps, distributed tracing, logs, metrics, and point-in-time cluster hi
 | **Event Analysis** | Correlates and analyzes Kubernetes events for root-cause signals. |
 | **System Health & Status Page** | Overall cluster health scoring and a shareable status page. |
 
+<a id="security-posture--vulnerability"></a>
+
 ## 8. Security Posture & Vulnerability
 
 _Continuous posture scoring, image scanning, secrets, and a dedicated security operations center._
@@ -151,6 +167,8 @@ _Continuous posture scoring, image scanning, secrets, and a dedicated security o
 | **Certificate Manager** | Track, issue, and rotate TLS certificates across the cluster. |
 | **eBPF & Kernel Intelligence** | Kernel-level (eBPF) runtime signals and kernel info for deep security context. |
 | **Patch Center** `Partial` | Patch readiness checks and patch planning. Zeus OS does not execute patches yet. |
+
+<a id="compliance-governance--admission-control"></a>
 
 ## 9. Compliance, Governance & Admission Control
 
@@ -167,6 +185,8 @@ _Frameworks, policy engines, admission webhooks, and RBAC visualization for prov
 | **Resource Governance & Quotas** | Resource quotas, limits, and governance policy across namespaces and tenants. |
 | **Resource Tagging** | Consistent tagging and labeling for ownership, cost, and policy. |
 
+<a id="day-2-automation--remediation"></a>
+
 ## 10. Day-2 Automation & Remediation
 
 _Closed-loop remediation, scheduled operations, workflows, and macros that run the boring parts._
@@ -180,6 +200,8 @@ _Closed-loop remediation, scheduled operations, workflows, and macros that run t
 | **Macros & Batch Actions** `Preview` | Bulk operations across many resources. Macro recording and replay is not yet available. |
 | **Task Center** | Central queue of running, scheduled, and completed operational tasks. |
 | **Undo & Rollback** | Rollback and undo support for reversible operations. |
+
+<a id="incident-response--war-room"></a>
 
 ## 11. Incident Response & War Room
 
@@ -195,6 +217,8 @@ _Auto-assembled war rooms, guided response wizards, RCA, and SLA/SLO tracking._
 | **Alerting & Notifications** | Alert rules, Prometheus rules, notification routing, and an alerting engine. |
 | **Executive Briefing** | Auto-generated briefings summarizing state, risk, and incidents for leadership. |
 
+<a id="gitops-cicd--change-management"></a>
+
 ## 12. GitOps, CI/CD & Change Management
 
 _Argo/Flux sync, Helm and Kustomize, progressive delivery, and gated change approval._
@@ -209,6 +233,8 @@ _Argo/Flux sync, Helm and Kustomize, progressive delivery, and gated change appr
 | **Infrastructure as Code** | Manage IaC definitions and environment configuration for the estate. |
 | **Environment Management** | Model and manage dev/stage/prod environments and promotion. |
 
+<a id="backup-dr--snapshots"></a>
+
 ## 13. Backup, DR & Snapshots
 
 _Velero-backed backups, disaster recovery orchestration, and scheduled VM snapshots._
@@ -220,6 +246,8 @@ _Velero-backed backups, disaster recovery orchestration, and scheduled VM snapsh
 | **Disaster Recovery Orchestration** `Partial` | DR plans with measured RPO and a real restore test into a scratch namespace. Failover and execute steps are simulated and labelled as such. |
 | **Snapshot Manager & Scheduling** | Take, browse, and restore VM snapshots on demand or on a schedule. |
 | **Restore Wizard** | Guided restore of VMs and volumes from backups and snapshots. |
+
+<a id="multi-cluster-multi-tenancy--enterprise-identity"></a>
 
 ## 14. Multi-Cluster, Multi-Tenancy & Enterprise Identity
 
@@ -236,6 +264,8 @@ _Fleet-wide operations, tenant isolation, OIDC/LDAP/SAML/MFA, API tokens, and SI
 | **Log Shipping** | Forward virt-launcher pod logs to Loki or a generic HTTP endpoint, filterable by namespace or VM, with no in-cluster collection agent. |
 | **Provider Portal** | Multi-tenant provider/operator portal for managed-service delivery. |
 
+<a id="ai-ops-marketplace--developer-center"></a>
+
 ## 15. AI Ops, Marketplace & Developer Center
 
 _Built-in evidence-first LLM, copilots, blueprints, marketplace, and a developer toolkit._
@@ -250,6 +280,8 @@ _Built-in evidence-first LLM, copilots, blueprints, marketplace, and a developer
 | **Application & Service Catalog** | Curated catalog of applications, operators, and services to deploy. |
 | **Developer Center & Playground** | API docs, API playground, GraphQL, webhook tester, and debug tools. |
 | **Plugins & Custom Resources** | Extend Zeus OS with plugins and manage arbitrary Kubernetes custom resources. |
+
+<a id="edge-chaos-performance--platform-ops"></a>
 
 ## 16. Edge, Chaos, Performance & Platform Ops
 

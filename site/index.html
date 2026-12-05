@@ -90,8 +90,8 @@
 kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</code></pre></div>
 <div class="cards" style="margin-top:24px">
 <div class="card"><h3>Container image</h3><p><code>ghcr.io/zyvorai/zeus-os-web</code>. The chart pulls it for you. Air-gapped clusters: <a href="docs/AIR_GAPPED_INSTALL/">air-gapped install</a>.</p></div>
-<div class="card"><h3>Mac app</h3><p>A native SwiftUI client for a running Zeus OS server. Requires macOS 27. Signed with a Developer ID and notarized by Apple. <a href="https://github.com/zyvorai/zeus-os/releases/download/macos-v1.0.0/Zeus-1.0.0.dmg">Download Zeus-1.0.0.dmg</a> or read the <a href="docs/macos/">Mac app guide</a>.</p></div>
-<div class="card"><h3>Live demo</h3><p>Open <a href="https://zeus.zyvor.dev">zeus.zyvor.dev</a> and sign in as <code>viewer</code> with the password <code>Zeus-Live-Demo-Viewer-2026!</code>. A shared, read-only copy on a small test cluster with a few tiny VMs.</p></div>
+<div class="card"><h3>Mac app</h3><p>A native SwiftUI client for a running Zeus OS server. Requires macOS 27. Signed with a Developer ID and notarized by Apple. The download is not published at present; ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. Read the <a href="docs/macos/">Mac app guide</a>.</p></div>
+<div class="card"><h3>Live demo</h3><p>The public demo is unavailable at present. For a walkthrough write to <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</p></div>
 </div>
 <p class="cta" style="margin-top:28px"><a class="btn primary" href="https://github.com/zyvorai/zeus-os/releases">Releases</a><a class="textlink" href="docs/customer/getting-started/">Getting started</a><a class="textlink" href="Zeus-OS-Client-Overview.pdf">Client overview (PDF)</a></p>
 </section>
@@ -111,7 +111,7 @@ kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</co
   <h2 id="faq-h">Questions, answered.</h2>
   <details><summary>Is Zeus OS ready for production?</summary><p>It is a preview. The Helm chart and the container image are public so you can try it, but there is no signed release yet. Where a feature is partial, the product and its docs say so.</p></details>
 <details><summary>What do I need to run it?</summary><p>A Kubernetes cluster with KubeVirt (and CDI for image import), plus <code>helm</code> 3.8+ and <code>kubectl</code>. Zeus OS uses KubeVirt and CDI custom resources and subresources first, rather than shelling out to <code>virtctl</code>.</p></details>
-<details><summary>Can I try it without installing?</summary><p>Yes: the live demo at <a href="https://zeus.zyvor.dev">zeus.zyvor.dev</a>, as the read-only <code>viewer</code> role. It is a shared copy on a small test cluster with a few tiny VMs.</p></details>
+<details><summary>Can I try it without installing?</summary><p>The public demo is unavailable at present. Ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a> for a walkthrough, a 30-day trial key or a proof of concept.</p></details>
 <details><summary>How do users sign in?</summary><p>Local, LDAP, SAML and OIDC sign-in, with SCIM v2 provisioning and WebAuthn security keys. Authentication is on by default.</p></details>
 <details><summary>Are the costs real invoices?</summary><p>No. Cost pages use one price model that you configure and show estimates, not invoices. Unknown values are shown as unknown, never as zero.</p></details>
 <details><summary>What is the Mac app?</summary><p>A native macOS client for a running Zeus OS server, built with SwiftUI. It uses the same REST API as the web dashboard. Viewers get a read-only app; editors and admins see the write actions. It requires macOS 27. <a href="docs/macos/">Mac app guide</a>.</p></details>
@@ -121,7 +121,7 @@ kubectl port-forward svc/zeus-os 5050     # then open https://localhost:5050</co
 </main>
 <footer class="footer">
   <p><strong>Zeus OS</strong> · Binaries, images, Helm chart and docs. No source code.</p>
-  <p class="links"><a href="docs/">Docs</a><a href="https://github.com/zyvorai/zeus-os/releases">Releases</a><a href="https://zeus.zyvor.dev">Live demo</a><a href="Zeus-OS-Client-Overview.pdf">Client overview</a><a href="https://github.com/zyvorai/zeus-os">GitHub</a><a href="https://github.com/zyvorai/zeus-os/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zeus-os/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
+  <p class="links"><a href="docs/">Docs</a><a href="https://github.com/zyvorai/zeus-os/releases">Releases</a><a href="docs/customer/install/">Install</a><a href="Zeus-OS-Client-Overview.pdf">Client overview</a><a href="https://github.com/zyvorai/zeus-os">GitHub</a><a href="https://github.com/zyvorai/zeus-os/blob/main/LICENSE">LICENSE</a><a href="https://github.com/zyvorai/zeus-os/blob/main/SECURITY.md">SECURITY</a><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a></p>
   <p>© ZYVORAI LABS PRIVATE LIMITED · <a href="https://zyvor.dev">zyvor.dev</a> · Zeus OS EULA</p>
 </footer>
 </body>

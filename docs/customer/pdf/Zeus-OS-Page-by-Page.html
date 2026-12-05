@@ -43,7 +43,7 @@
         <h1>Zeus <span>OS</span></h1>
         <div class="sub">Page-by-Page Product Manual</div>
         <div class="tagline">Visual day-2 control plane for KubeVirt and Kubernetes</div>
-        <div class="badge">2026-10-21</div>
+        <div class="badge">2026-12-04</div>
         <div class="foot">zyvor.dev · Confidential — for licensed customers</div>
       </section>
 <main>
@@ -57,7 +57,8 @@
 <li><strong>Related pages</strong> — where to go next</li>
 </ol>
 <p>Every dashboard route, including screens without a deep guide, is listed in the
-<a href="../PAGE_INDEX.md">complete page index</a>.</p>
+complete page index.</p>
+<p><a id="core"></a></p>
 <h3>Core — VMs and daily operations</h3>
 <table>
 <thead>
@@ -67,39 +68,39 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="core/favorites.md">Favorites</a></td>
+<td>Favorites</td>
 <td>Pinned VM list for quick access: star VMs you care about, search the fleet, and open VNC or serial console deep links.</td>
 </tr>
 <tr>
-<td><a href="core/home.md">Home (Mission Control)</a></td>
+<td>Home (Mission Control)</td>
 <td>Apple.com-style chapter home: greeting hero, Get the highlights (fleet KPIs on a dark band), infrastructure pulse, a light Attention teaser, running machines, and apps/insights — without the heavy triage deck.</td>
 </tr>
 <tr>
-<td><a href="core/instance-types.md">Instance types</a></td>
+<td>Instance types</td>
 <td>Browse KubeVirt instance types and preferences — standardized CPU/memory shapes for consistent VM sizing.</td>
 </tr>
 <tr>
-<td><a href="core/vm-compare.md">Compare VMs</a></td>
+<td>Compare VMs</td>
 <td>Side-by-side diff of two VMs’ configuration so you can spot drift, clone mistakes, or environment mismatches.</td>
 </tr>
 <tr>
-<td><a href="core/vm-setup.md">VM setup (create a machine)</a></td>
+<td>VM setup (create a machine)</td>
 <td>Guided creation of a new KubeVirt VM from instance types, preferences, templates, or AI-assisted manifests.</td>
 </tr>
 <tr>
-<td><a href="core/vm-workbench.md">VM workbench</a></td>
+<td>VM workbench</td>
 <td>Full-page operations surface for one virtual machine: power, console, hardware, networking, backup panels, guest agent, and remote access.</td>
 </tr>
 <tr>
-<td><a href="core/vmirs.md">VM fleets (VMIRS)</a></td>
+<td>VM fleets (VMIRS)</td>
 <td>Manage VirtualMachineInstanceReplicaSet-style fleets — scale homogeneous VM groups as a unit.</td>
 </tr>
 <tr>
-<td><a href="core/vmis.md">VM Instances (VMI)</a></td>
+<td>VM Instances (VMI)</td>
 <td>List of running VirtualMachineInstance objects — the live pods/instances behind VirtualMachine definitions.</td>
 </tr>
 <tr>
-<td><a href="core/vms.md">Virtual Machines</a></td>
+<td>Virtual Machines</td>
 <td>Inventory of every KubeVirt virtual machine you can see: live status, filters, and entry into the per-VM workbench.</td>
 </tr>
 </tbody></table>
@@ -112,11 +113,11 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="consoles/consolehub.md">ConsoleHub</a></td>
+<td>ConsoleHub</td>
 <td>Unified launcher and session manager for browser consoles — multiple VMs, policies, and session visibility.</td>
 </tr>
 <tr>
-<td><a href="consoles/overview.md">Consoles &amp; remote access</a></td>
+<td>Consoles &amp; remote access</td>
 <td>Reach the guest: graphical VNC, serial text console, and native RDP/SSH via NodePort expose.</td>
 </tr>
 </tbody></table>
@@ -129,99 +130,99 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="cluster/blueprints.md">Blueprints</a></td>
+<td>Blueprints</td>
 <td>Blueprint Marketplace for one-click application stacks (for example Windows AD, RDS, SQL, IIS, jump boxes) registered in the cluster.</td>
 </tr>
 <tr>
-<td><a href="cluster/cilium-enterprise-networking.md">Enterprise networking</a></td>
+<td>Enterprise networking</td>
 <td>Direct management of Cilium-native Egress Gateway policies, BGP peering, L2 announcement policies,</td>
 </tr>
 <tr>
-<td><a href="cluster/customization-profiles.md">Customization Profiles</a></td>
+<td>Customization Profiles</td>
 <td>Reusable guest customization specs — cloud-init, Windows sysprep/unattend XML, and SSH authorized keys — applied from create/clone flows or onto an existing VM.</td>
 </tr>
 <tr>
-<td><a href="cluster/datavolumes.md">DataVolumes</a></td>
+<td>DataVolumes</td>
 <td>CDI DataVolume inventory — disk import/clone/upload jobs that back VM disks.</td>
 </tr>
 <tr>
-<td><a href="cluster/device-plugins.md">Device Plugins</a></td>
+<td>Device Plugins</td>
 <td>Read-only view of Kubernetes device-plugin resources and GPU capacity reported by the cluster.</td>
 </tr>
 <tr>
-<td><a href="cluster/disk-manager.md">Disk Manager</a></td>
+<td>Disk Manager</td>
 <td>Manage VM disks: attach, hot-plug, resize entry points, and disk inventory beyond the raw PVC list.</td>
 </tr>
 <tr>
-<td><a href="cluster/gpu.md">GPU Devices</a></td>
+<td>GPU Devices</td>
 <td>GPU / PCI passthrough inventory: host VGA/3D devices, allocation to VMs, plus a vGPU orchestration panel for mdev profiles and assign actions.</td>
 </tr>
 <tr>
-<td><a href="cluster/hpa.md">HPA</a></td>
+<td>HPA</td>
 <td>Monitor and manage Horizontal Pod Autoscalers — replica counts, CPU utilization, and scaling status across namespaces.</td>
 </tr>
 <tr>
-<td><a href="cluster/image-factory.md">Image Factory</a></td>
+<td>Image Factory</td>
 <td>Golden Image Factory pipelines that take a customer-supplied OS ISO through VirtIO, updates, optional GuestKit bake, sysprep/generalize, snapshot, and catalog publish.</td>
 </tr>
 <tr>
-<td><a href="cluster/image-library.md">Image Library</a></td>
+<td>Image Library</td>
 <td>One catalog for golden images, import guidance, and cluster images so operators can pick OS media when creating VMs.</td>
 </tr>
 <tr>
-<td><a href="cluster/image-registry.md">Image Registry</a></td>
+<td>Image Registry</td>
 <td>Browse container disk images for KubeVirt VMs — cluster images from running pods, or a reference catalog — then open Create VM with the image prefilled.</td>
 </tr>
 <tr>
-<td><a href="cluster/metallb-external-ips.md">MetalLB &amp; external IPs</a></td>
+<td>MetalLB &amp; external IPs</td>
 <td>Operator guidance for LoadBalancer Services (SSH, RDP, and other external access) via MetalLB address pools — not a pool editor UI.</td>
 </tr>
 <tr>
-<td><a href="cluster/network-attachments.md">Networks</a></td>
+<td>Networks</td>
 <td>Multus NetworkAttachmentDefinition management so VMs can attach additional L2 NICs — bridge, macvlan, ipvlan, host-device, or SR-IOV.</td>
 </tr>
 <tr>
-<td><a href="cluster/nodes.md">Nodes</a></td>
+<td>Nodes</td>
 <td>Kubernetes worker/control-plane node inventory: capacity, conditions, and drain/placement context for VMs.</td>
 </tr>
 <tr>
-<td><a href="cluster/pods.md">Pods</a></td>
+<td>Pods</td>
 <td>Kubernetes pod inventory — including <code>virt-launcher</code> pods that back running VMIs.</td>
 </tr>
 <tr>
-<td><a href="cluster/priority-classes.md">Priority Classes</a></td>
+<td>Priority Classes</td>
 <td>Read-only list of Kubernetes PriorityClass objects — numeric value, global default, preemption policy, and usage.</td>
 </tr>
 <tr>
-<td><a href="cluster/pvc-resize.md">PVC Resize</a></td>
+<td>PVC Resize</td>
 <td>Expand existing PersistentVolumeClaims or create empty PVCs. CDI image imports still belong on DataVolumes.</td>
 </tr>
 <tr>
-<td><a href="cluster/runtime-classes.md">Runtime Classes</a></td>
+<td>Runtime Classes</td>
 <td>Read-only inventory of cluster RuntimeClass objects — handler, scheduling hints, overhead, and usage counts.</td>
 </tr>
 <tr>
-<td><a href="cluster/services.md">Services</a></td>
+<td>Services</td>
 <td>Cluster-wide Kubernetes Service inventory for VM SSH/RDP exposes and other workloads — ports, addresses, and YAML in one place.</td>
 </tr>
 <tr>
-<td><a href="cluster/storage.md">Storage</a></td>
+<td>Storage</td>
 <td>Storage and PVC intelligence for the cluster: volumes, capacity signals, and entry points into disk/resize workflows.</td>
 </tr>
 <tr>
-<td><a href="cluster/taints.md">Taints</a></td>
+<td>Taints</td>
 <td>Read-only analysis of node taints and which VMs tolerate them — plus scheduling impact warnings for unschedulable guests.</td>
 </tr>
 <tr>
-<td><a href="cluster/templates.md">Templates</a></td>
+<td>Templates</td>
 <td>Curated VM templates for one-click or guided deploy of known-good shapes.</td>
 </tr>
 <tr>
-<td><a href="cluster/vpa.md">VPA</a></td>
+<td>VPA</td>
 <td>List, create, and delete Vertical Pod Autoscalers, and inspect container resource recommendations.</td>
 </tr>
 <tr>
-<td><a href="cluster/windows-via-kryton.md">Windows via Kryton</a></td>
+<td>Windows via Kryton</td>
 <td></td>
 </tr>
 </tbody></table>
@@ -234,75 +235,75 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="observe/alerting.md">Alerts</a></td>
+<td>Alerts</td>
 <td>Zeus-native alerting console — active fired alerts, threshold rules, history, and webhook destinations — separate from PrometheusRule CRDs in Alerting V2.</td>
 </tr>
 <tr>
-<td><a href="observe/apm.md">APM</a></td>
+<td>APM</td>
 <td>Application performance dashboard for services, traces, and latency percentiles — when an APM backend is connected to Zeus OS.</td>
 </tr>
 <tr>
-<td><a href="observe/attention.md">Attention</a></td>
+<td>Attention</td>
 <td>Ranked next steps, live fleet signals (Issue Stream), and day-2 remediation activity — the triage surface that used to live as a heavy block on Home.</td>
 </tr>
 <tr>
-<td><a href="observe/capacity.md">Capacity</a></td>
+<td>Capacity</td>
 <td>Cluster capacity and overcommit dashboard — utilization pulse, per-node breakdown, capacity alerts, planning scenarios, and HA/DRS context.</td>
 </tr>
 <tr>
-<td><a href="observe/containers.md">Containers</a></td>
+<td>Containers</td>
 <td>Pod-centric container inventory with status stats, detail sheet, and (for non-viewers) deploy / apply-YAML shortcuts alongside a deployments panel.</td>
 </tr>
 <tr>
-<td><a href="observe/custom-metrics.md">Custom Metrics</a></td>
+<td>Custom Metrics</td>
 <td>Dashboard for operator-defined metrics and their alert rules — create PromQL (or custom) configurations, then watch values and firing alerts.</td>
 </tr>
 <tr>
-<td><a href="observe/events.md">Events</a></td>
+<td>Events</td>
 <td>Live Kubernetes event browser — type, reason, object, message, namespace, count, and age — for correlating cluster noise with VM or workload symptoms.</td>
 </tr>
 <tr>
-<td><a href="observe/forecasting.md">Forecasting</a></td>
+<td>Forecasting</td>
 <td>AI-assisted resource predictions — per-VM and cluster forecasts, capacity recommendations, and seasonal pattern detection — to plan before you run out of headroom.</td>
 </tr>
 <tr>
-<td><a href="observe/heatmap.md">Resource Heatmap</a></td>
+<td>Resource Heatmap</td>
 <td>Cluster-wide utilization heatmap built from per-VM cells rolled up by node — CPU, memory, disk, and network pressure for capacity planning.</td>
 </tr>
 <tr>
-<td><a href="observe/host.md">Host Info</a></td>
+<td>Host Info</td>
 <td>Read-only view of the Zeus OS host — OS, hardware, disks, NICs, and local services — for operators checking the control-plane node itself.</td>
 </tr>
 <tr>
-<td><a href="observe/incident-chat.md">Incident chat</a></td>
+<td>Incident chat</td>
 <td>Lightweight multi-user chat channel for incident collaboration. Marked labs in navigation; messages sync through Zeus OS, while slash commands run locally.</td>
 </tr>
 <tr>
-<td><a href="observe/incidents.md">Incidents</a></td>
+<td>Incidents</td>
 <td>Incident center with context and guided remediation — not just a raw alert dump.</td>
 </tr>
 <tr>
-<td><a href="observe/logs-explorer.md">Logs Explorer</a></td>
+<td>Logs Explorer</td>
 <td>On-demand log search across pods in a namespace — query text, severity filter, and optional live tail — for day-2 debugging from the dashboard.</td>
 </tr>
 <tr>
-<td><a href="observe/monitoring.md">Monitoring Targets</a></td>
+<td>Monitoring Targets</td>
 <td>Inventory of Prometheus Operator objects in the cluster — ServiceMonitors, Prometheus instances, and PrometheusRule groups — plus high-level monitoring stats.</td>
 </tr>
 <tr>
-<td><a href="observe/network-info.md">Network Info</a></td>
+<td>Network Info</td>
 <td>Host network interface inventory for the Zeus OS host — physical, bridge, veth, VM TAP, Cilium, bond, VLAN, and tunnel devices — with traffic counters.</td>
 </tr>
 <tr>
-<td><a href="observe/slo-manager.md">SLO Manager</a></td>
+<td>SLO Manager</td>
 <td>Service level objective tracker — create availability-style objectives, watch met / burning / breached status, and refresh error-budget posture for the fleet.</td>
 </tr>
 <tr>
-<td><a href="observe/system-health.md">System Health</a></td>
+<td>System Health</td>
 <td>Platform health dashboard — control-plane and Zeus-related component pulse for operators and admins.</td>
 </tr>
 <tr>
-<td><a href="observe/vm-monitor.md">VM Monitor</a></td>
+<td>VM Monitor</td>
 <td>Activity Monitor for the VM fleet — live and historical CPU, memory, network, and disk — with per-VM charts and links into the VM workbench.</td>
 </tr>
 </tbody></table>
@@ -315,43 +316,43 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="run/autoscaler.md">AutoScaler</a></td>
+<td>AutoScaler</td>
 <td>Define policies that resize VMs automatically, and review right-sizing recommendations with their estimated monthly cost impact before applying them.</td>
 </tr>
 <tr>
-<td><a href="run/backup-wizard.md">Backup Wizard</a></td>
+<td>Backup Wizard</td>
 <td>Guided backup workflow for VMs / volumes — complementary to Velero and snapshot managers.</td>
 </tr>
 <tr>
-<td><a href="run/cluster-autoscaling.md">Cluster Autoscale</a></td>
+<td>Cluster Autoscale</td>
 <td>Read-only status of the cluster autoscaler and its node pools: whether it is enabled, how each pool is sized against its min and max, and what scale-up or scale-down actions it is recommending.</td>
 </tr>
 <tr>
-<td><a href="run/migrations.md">Live Migrations</a></td>
+<td>Live Migrations</td>
 <td>Plan, dry-run, and execute live VM migrations between nodes with pre-flight checks and history.</td>
 </tr>
 <tr>
-<td><a href="run/node-drain.md">Node Drain</a></td>
+<td>Node Drain</td>
 <td>A guided five-step wizard for taking a node out of service safely: pick the node, see exactly which VMs will move and which will lose availability, choose a strategy, cordon and drain, then watch it finish.</td>
 </tr>
 <tr>
-<td><a href="run/operations.md">Operations</a></td>
+<td>Operations</td>
 <td>One console for the recurring day-2 chores: alert rules, outbound webhooks, quotas, GPU inventory, backup and power and snapshot schedules, RBAC review, quick deploy, cluster context, and labels.</td>
 </tr>
 <tr>
-<td><a href="run/snapshots.md">Snapshots</a></td>
+<td>Snapshots</td>
 <td>Create and manage VM snapshots (on-demand and scheduled) for point-in-time recovery.</td>
 </tr>
 <tr>
-<td><a href="run/velero.md">Velero</a></td>
+<td>Velero</td>
 <td>Velero-backed backup and restore operations for cluster and VM-related resources.</td>
 </tr>
 <tr>
-<td><a href="run/windows-licensing.md">Windows Licensing</a></td>
+<td>Windows Licensing</td>
 <td>Read-only inventory of Windows activation state across your KubeVirt VMs, collected through the guest agent (<code>slmgr</code>). Zeus OS never hosts a KMS or redistributes licenses — it reports what your own activation infrastructure says.</td>
 </tr>
 <tr>
-<td><a href="run/workflows.md">Workflows</a></td>
+<td>Workflows</td>
 <td>Read-only view of the automation workflows registered with Zeus OS: what is scheduled, when each last ran, how reliable it has been, and the template gallery you can copy from.</td>
 </tr>
 </tbody></table>
@@ -364,51 +365,51 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="security/admission-control.md">Admission control</a></td>
+<td>Admission control</td>
 <td>Read-only inventory of what intercepts writes to your cluster: validating and mutating admission webhooks, Kyverno policy rules, webhook statistics, and recent admission-related events.</td>
 </tr>
 <tr>
-<td><a href="security/affinity-rules.md">Affinity Rules</a></td>
+<td>Affinity Rules</td>
 <td>Surfaces where your affinity and anti-affinity placement intent is not being honoured — which rule is violated, which VMs are affected, and on which node.</td>
 </tr>
 <tr>
-<td><a href="security/certificates.md">Certificates</a></td>
+<td>Certificates</td>
 <td>Tracks the TLS certificates in your cluster and how long each one has left, so an expiry never surprises you. Renewal can be triggered from the table.</td>
 </tr>
 <tr>
-<td><a href="security/change-approval.md">Change Approval</a></td>
+<td>Change Approval</td>
 <td>A review queue for VM changes: destructive requests wait for a human approver, non-destructive ones are auto-approved, and every decision is recorded with a comment and a timestamp.</td>
 </tr>
 <tr>
-<td><a href="security/compliance.md">Compliance</a></td>
+<td>Compliance</td>
 <td>Scores your VMs against Zeus OS policy checks and gives you a cluster grade, per-category pass rates, and a per-VM breakdown you can export as evidence.</td>
 </tr>
 <tr>
-<td><a href="security/external-secrets.md">External Secrets</a></td>
+<td>External Secrets</td>
 <td>Monitor the <code>ExternalSecret</code> and <code>SecretStore</code> resources that pull credentials from Vault, cloud secret managers, and other providers into Kubernetes — with sync, validate, and delete actions.</td>
 </tr>
 <tr>
-<td><a href="security/image-scanning.md">Image Scanning</a></td>
+<td>Image Scanning</td>
 <td>Vulnerability posture for your container and VM images: critical, high, medium, and low counts per image, when each was last scanned, and the scan policies that decide pass or fail.</td>
 </tr>
 <tr>
-<td><a href="security/opa.md">OPA Gatekeeper</a></td>
+<td>OPA Gatekeeper</td>
 <td>Read-only inventory of your OPA Gatekeeper constraints and constraint templates, with the current violation count and the offending resources behind each one.</td>
 </tr>
 <tr>
-<td><a href="security/pdb.md">PDB</a></td>
+<td>PDB</td>
 <td>Shows every PodDisruptionBudget in the cluster and whether it currently permits any voluntary disruption — the fastest way to know if a drain will proceed or stall.</td>
 </tr>
 <tr>
-<td><a href="security/security.md">Security</a></td>
+<td>Security</td>
 <td>Security posture overview — findings, hardening status, and entry into compliance / scanning / policies.</td>
 </tr>
 <tr>
-<td><a href="security/tenancy.md">Tenancy</a></td>
+<td>Tenancy</td>
 <td>Organise namespaces into tenants, see each tenant&#39;s namespace, CPU, and memory footprint, manage who belongs to a tenant, and track quota consumption per namespace.</td>
 </tr>
 <tr>
-<td><a href="security/users.md">Users</a></td>
+<td>Users</td>
 <td>Shows who you are signed in as and what that identity may do, manages built-in local accounts, and issues revocable API tokens for automation.</td>
 </tr>
 </tbody></table>
@@ -421,39 +422,39 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="cost/budget-alerts.md">Budget Alerts</a></td>
+<td>Budget Alerts</td>
 <td>Monthly spend budgets for the cluster, a tenant or a namespace. Budgets are stored and evaluated on the server from recorded cost history, and alerts go out through your notification channels once per threshold per month. Spend is an estimate from your configured unit prices, not an invoice.</td>
 </tr>
 <tr>
-<td><a href="cost/chargeback.md">Chargeback</a></td>
+<td>Chargeback</td>
 <td>Nav alias for namespace cost allocation / showback. There is no separate Chargeback UI — the link opens Cost Allocation.</td>
 </tr>
 <tr>
-<td><a href="cost/cost-allocation.md">Cost Allocation</a></td>
+<td>Cost Allocation</td>
 <td>Namespace-level chargeback view: estimated monthly cost rolled up by namespace, with CPU, memory, and storage share plus per-VM detail.</td>
 </tr>
 <tr>
-<td><a href="cost/cost-estimator.md">Cost Estimator</a></td>
+<td>Cost Estimator</td>
 <td>What-if cost calculator for planned VM fleets: adjust count, shape, and unit prices to estimate monthly and annual spend (labs-tier page).</td>
 </tr>
 <tr>
-<td><a href="cost/cost-intelligence.md">Cost Intelligence</a></td>
+<td>Cost Intelligence</td>
 <td>Per-VM and per-namespace spend visibility, trends, and FinOps entry points.</td>
 </tr>
 <tr>
-<td><a href="cost/costs.md">Costs</a></td>
+<td>Costs</td>
 <td>Cluster cost dashboard: monthly spend trends, namespace and resource-type breakdowns, top expensive VMs, and optimization opportunities.</td>
 </tr>
 <tr>
-<td><a href="cost/rightsizing.md">Rightsizing</a></td>
+<td>Rightsizing</td>
 <td>Recommendations for idle, oversized, or orphaned resources — turn Cost Intelligence into concrete shape changes.</td>
 </tr>
 <tr>
-<td><a href="cost/sla.md">SLA Dashboard</a></td>
+<td>SLA Dashboard</td>
 <td>Live VM up/down posture plus configurable SLO targets (uptime % and latency). Historical uptime and error budget are not synthesized without availability history.</td>
 </tr>
 <tr>
-<td><a href="cost/spot-savings.md">Spot Savings</a></td>
+<td>Spot Savings</td>
 <td>Nav alias for the Optimization Center. There is no separate Spot Savings page — the link opens resource optimization recommendations and savings tracking.</td>
 </tr>
 </tbody></table>
@@ -466,163 +467,163 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="more/ai-center.md">AI Center</a></td>
+<td>AI Center</td>
 <td>AI-assisted SRE, migration, and security advisors grounded in cluster evidence (Forge / built-in LLM when configured).</td>
 </tr>
 <tr>
-<td><a href="more/anomaly-detector.md">Anomaly Detector</a></td>
+<td>Anomaly Detector</td>
 <td>Surfaces VM health, CPU, and memory outliers with risk levels and suggested next actions. The view auto-refreshes about every 10 seconds from live inventory and health scores.</td>
 </tr>
 <tr>
-<td><a href="more/api-docs.md">API Docs</a></td>
+<td>API Docs</td>
 <td>Browsable REST reference for Zeus OS: live OpenAPI when available, plus categorized method/path descriptions for VMs, nodes, pods, and more.</td>
 </tr>
 <tr>
-<td><a href="more/api-playground.md">API Playground</a></td>
+<td>API Playground</td>
 <td>In-browser HTTP client for Zeus OS REST endpoints: pick a method and path, send authenticated requests, and inspect status, headers, and body.</td>
 </tr>
 <tr>
-<td><a href="more/argocd.md">ArgoCD</a></td>
+<td>ArgoCD</td>
 <td>Read-only dashboard of Argo CD Applications and Projects — sync and health status for GitOps workloads in the cluster.</td>
 </tr>
 <tr>
-<td><a href="more/auto-remediation.md">Auto-Remediation</a></td>
+<td>Auto-Remediation</td>
 <td>Day-2 playbooks and policy controls that respond to common VM failures — crash loops, node pressure migrations, and advisory rightsizing or PVC expansion — with optional closed-loop autonomy.</td>
 </tr>
 <tr>
-<td><a href="more/catalog.md">Catalog</a></td>
+<td>Catalog</td>
 <td>Infrastructure app catalog (Helm-oriented installs) for common day-2 stack pieces: browse categories, search apps, and trigger install.</td>
 </tr>
 <tr>
-<td><a href="more/chaos-engineering.md">Chaos Engineering</a></td>
+<td>Chaos Engineering</td>
 <td>Controlled fault experiments against VMs — primarily kill virt-launcher pods to validate recovery; other stress types are listed when a fault-injection backend is available.</td>
 </tr>
 <tr>
-<td><a href="more/cicd.md">CI/CD</a></td>
+<td>CI/CD</td>
 <td>Pipeline inventory and run history with on-demand trigger controls for cluster-integrated CI/CD definitions.</td>
 </tr>
 <tr>
-<td><a href="more/cilium.md">Cilium CNI</a></td>
+<td>Cilium CNI</td>
 <td>Cilium status, endpoints, policies, Hubble packet flows, VM internet-egress controls, and a VM policy builder — when Cilium is installed in the cluster.</td>
 </tr>
 <tr>
-<td><a href="more/cluster-upgrade.md">Cluster Upgrade</a></td>
+<td>Cluster Upgrade</td>
 <td>Version awareness and an upgrade checklist for Kubernetes and KubeVirt — plus VLCM rollout controls — so operators plan upgrades without skipping critical backups and drains.</td>
 </tr>
 <tr>
-<td><a href="more/database-ops.md">Database Ops</a></td>
+<td>Database Ops</td>
 <td>Day-2 view of database instances and their backups — status, storage, endpoints, and connection details for operator copy-out.</td>
 </tr>
 <tr>
-<td><a href="more/debug.md">Debug</a></td>
+<td>Debug</td>
 <td>Host-level diagnostics for the Zeus OS node: live system stats, network interfaces, disk partitions, services, and a downloadable support bundle.</td>
 </tr>
 <tr>
-<td><a href="more/dependencies.md">Dependencies</a></td>
+<td>Dependencies</td>
 <td>Live graph of resource relationships — nodes, VMs, PVCs, Services, and labeled edges — so you can see what depends on what before a change.</td>
 </tr>
 <tr>
-<td><a href="more/deployment-strategies.md">Deployment Strategies</a></td>
+<td>Deployment Strategies</td>
 <td>Define and run progressive delivery strategies (Rolling Update, Canary, Blue/Green, Recreate) against Kubernetes workloads, with execute and rollback controls.</td>
 </tr>
 <tr>
-<td><a href="more/disaster-recovery.md">Disaster Recovery</a></td>
+<td>Disaster Recovery</td>
 <td>Disaster Recovery Center — visual DR plans, RPO/RTO targets, failover test scheduling, and step runbooks for day-2 resilience.</td>
 </tr>
 <tr>
-<td><a href="more/dns.md">DNS</a></td>
+<td>DNS</td>
 <td>Derived DNS / FQDN helpers for pods and VMs: search inventory, copy cluster-style names, and map IPs to names operators can use.</td>
 </tr>
 <tr>
-<td><a href="more/gitops.md">GitOps</a></td>
+<td>GitOps</td>
 <td>Compare desired versus actual VM power state, show Flux/Argo cluster stats, and sync power-status drift back toward the intended running/stopped state.</td>
 </tr>
 <tr>
-<td><a href="more/helm.md">Helm Releases</a></td>
+<td>Helm Releases</td>
 <td>List, install, upgrade history, rollback, and uninstall Helm releases, and manage chart repositories on the cluster.</td>
 </tr>
 <tr>
-<td><a href="more/iac.md">IaC</a></td>
+<td>IaC</td>
 <td>Infrastructure-as-code resource inventory with drift detection and a sync action for IaC-managed objects Zeus OS can see.</td>
 </tr>
 <tr>
-<td><a href="more/kernel.md">Kernel Info</a></td>
+<td>Kernel Info</td>
 <td>Host hardware and OS inventory: hostname, kernel, CPU, BIOS, PCI devices, and memory modules for the Zeus OS node.</td>
 </tr>
 <tr>
-<td><a href="more/kustomize.md">Kustomize</a></td>
+<td>Kustomize</td>
 <td>Browse Kustomize bases and overlays, then preview the rendered diff before you apply changes outside the dashboard.</td>
 </tr>
 <tr>
-<td><a href="more/multi-cluster.md">Multi-Cluster</a></td>
+<td>Multi-Cluster</td>
 <td>Multi-Cluster Command Center — list federation contexts, view the current cluster overview, and compare up to two clusters side by side.</td>
 </tr>
 <tr>
-<td><a href="more/network-flow.md">Network Flow</a></td>
+<td>Network Flow</td>
 <td>Zeus Network Center — service map, flows, DNS health, policies, and PacketWolf-backed containment actions, with Cilium/Hubble and cluster metrics as fallbacks when PacketWolf is offline.</td>
 </tr>
 <tr>
-<td><a href="more/nlp-command.md">NLP Command</a></td>
+<td>NLP Command</td>
 <td>Natural-language bar for VM power and lifecycle intents — parse plain English into a confirmed action before execution (labs tier).</td>
 </tr>
 <tr>
-<td><a href="more/operators.md">Operators</a></td>
+<td>Operators</td>
 <td>OLM inventory for ClusterServiceVersions, Subscriptions, OperatorGroups, CatalogSources, and InstallPlans with aggregate health stats.</td>
 </tr>
 <tr>
-<td><a href="more/optimization.md">Optimization</a></td>
+<td>Optimization</td>
 <td>Resource optimization recommendations and estimated savings — review rightsizing suggestions and apply supported hotplug/shape changes when enabled.</td>
 </tr>
 <tr>
-<td><a href="more/packetwolf.md">PacketWolf VM Guard</a></td>
+<td>PacketWolf VM Guard</td>
 <td>Network intelligence and VM Shield containment — see allowed/denied flows and apply quarantine / internet-lock profiles (typically Cilium/Hubble backed).</td>
 </tr>
 <tr>
-<td><a href="more/perf-testing.md">Performance Testing</a></td>
+<td>Performance Testing</td>
 <td>List and run performance tests defined in the cluster, with live metrics (users/pods tracked, estimated RPS, error rate, latency).</td>
 </tr>
 <tr>
-<td><a href="more/placement-advisor.md">Placement Advisor</a></td>
+<td>Placement Advisor</td>
 <td>Legacy nav entry for smart VM placement. The dashboard redirects this route to Placement, where node scoring and topology-manager recommendations live.</td>
 </tr>
 <tr>
-<td><a href="more/placement.md">Placement</a></td>
+<td>Placement</td>
 <td>Heuristic node scores from live topology, plus topology-manager API recommendations, so you can pick a suitable host for VM CPU/memory and affinity needs.</td>
 </tr>
 <tr>
-<td><a href="more/progressive-delivery.md">Progressive Delivery</a></td>
+<td>Progressive Delivery</td>
 <td>Operate canary deployments and progressive rollouts — traffic weight, health signals, promote, and rollback — from one delivery dashboard.</td>
 </tr>
 <tr>
-<td><a href="more/resource-tagging.md">Resource Tags</a></td>
+<td>Resource Tags</td>
 <td>Tag coverage and compliance for cluster resources: distribution of keys, untagged inventory, required-tag checks, and bulk apply.</td>
 </tr>
 <tr>
-<td><a href="more/service-mesh-detail.md">Mesh Detail</a></td>
+<td>Mesh Detail</td>
 <td>Legacy nav entry for service-mesh detail. The dashboard redirects this route to Service Mesh, the Multus NAD and VM attachment inventory.</td>
 </tr>
 <tr>
-<td><a href="more/status-page.md">Status Page</a></td>
+<td>Status Page</td>
 <td>Operator-facing fleet status board: overall operational / degraded / outage banner, per-VM health, and recent Warning events.</td>
 </tr>
 <tr>
-<td><a href="more/terminal.md">Terminal</a></td>
+<td>Terminal</td>
 <td>In-browser cluster shell: pick a pod/container, open an authenticated WebSocket session, and run commands with multi-tab support.</td>
 </tr>
 <tr>
-<td><a href="more/topology-manager.md">Topology Mgr</a></td>
+<td>Topology Mgr</td>
 <td>Node topology detail for NUMA zones, CPU pins, device allocations, and topology policies — deeper than the live map on Topology.</td>
 </tr>
 <tr>
-<td><a href="more/topology.md">Topology</a></td>
+<td>Topology</td>
 <td>Live map of infrastructure relationships — nodes, VMs, networks, and dependencies visualized.</td>
 </tr>
 <tr>
-<td><a href="more/webhook-tester.md">Webhook Tester</a></td>
+<td>Webhook Tester</td>
 <td>Validate alert webhook delivery: test configured alert webhooks or POST a custom payload to any URL and inspect latency and response.</td>
 </tr>
 <tr>
-<td><a href="more/widgets.md">Widgets</a></td>
+<td>Widgets</td>
 <td>Customizable dashboard widget grid (VM count, capacity, health, events, favorites, alerts) with layout persistence in the browser.</td>
 </tr>
 </tbody></table>
@@ -635,99 +636,99 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="centers/applications.md">Application Center</a></td>
+<td>Application Center</td>
 <td>Group VMs into business applications with workspace scoping, health pulse, and an inspector for protection and membership.</td>
 </tr>
 <tr>
-<td><a href="centers/approvals.md">Approvals</a></td>
+<td>Approvals</td>
 <td>Single inbox for decisions waiting on you — day-2 remediations pending approval and change requests.</td>
 </tr>
 <tr>
-<td><a href="centers/auth-audit.md">Auth audit log</a></td>
+<td>Auth audit log</td>
 <td>Login and security event table sourced from <code>auth-audit.jsonl</code> on the Zeus OS data volume (<code>ZEUS_OS_DATA_DIR</code>).</td>
 </tr>
 <tr>
-<td><a href="centers/backup-dr.md">Backup &amp; DR</a></td>
+<td>Backup &amp; DR</td>
 <td>Recovery Theatre hub — backup stats plus shortcuts to Velero, restore, snapshots, DR, and backup wizards.</td>
 </tr>
 <tr>
-<td><a href="centers/console-sessions.md">Console Sessions</a></td>
+<td>Console Sessions</td>
 <td>Legacy route that redirects to ConsoleHub’s active sessions tab. Bookmarks and Settings links still resolve.</td>
 </tr>
 <tr>
-<td><a href="centers/developer-center.md">Developer Center</a></td>
+<td>Developer Center</td>
 <td>Operator and integrator hub for REST docs, API playground, CLI examples, webhooks, and plugin SDK entry points.</td>
 </tr>
 <tr>
-<td><a href="centers/edge-center.md">Edge Center</a></td>
+<td>Edge Center</td>
 <td>Guidance hub for branch clusters, air-gapped operation, and sync or compliance posture tied to multi-cluster views.</td>
 </tr>
 <tr>
-<td><a href="centers/forge.md">Forge</a></td>
+<td>Forge</td>
 <td>Native AI module hub — prompt handoff from AI Center, links to AI providers and GPU passthrough. Dedicated agent builder is not shipped on this page yet.</td>
 </tr>
 <tr>
-<td><a href="centers/identity-center.md">Identity Center</a></td>
+<td>Identity Center</td>
 <td>Landing hub for authentication and access governance — links to SSO, LDAP, MFA, Users &amp; RBAC, auth audit, and API tokens.</td>
 </tr>
 <tr>
-<td><a href="centers/infra-browser.md">Machine Finder</a></td>
+<td>Machine Finder</td>
 <td>Browse the datacenter → cluster → host → VM hierarchy, then jump into Machine Runway for fleet operations.</td>
 </tr>
 <tr>
-<td><a href="centers/kubernetes.md">Kubernetes Center</a></td>
+<td>Kubernetes Center</td>
 <td>Hub for the container layer under your Zeus virtual datacenter — cluster pulse plus shortcuts to pods, services, nodes, and related day-2 tools.</td>
 </tr>
 <tr>
-<td><a href="centers/marketplace.md">Marketplace</a></td>
+<td>Marketplace</td>
 <td>Browse and deploy VM templates and blueprints — search, OS and category filters, favorites, AI draft assist, and a deploy wizard.</td>
 </tr>
 <tr>
-<td><a href="centers/migration-factory.md">Migration Command Center</a></td>
+<td>Migration Command Center</td>
 <td>VMware exit planning — migration waves, Transiva discovery handoff, preflight blockers, and wave readiness. Zeus OS does not perform VMware import itself.</td>
 </tr>
 <tr>
-<td><a href="centers/onboarding.md">Cluster onboarding</a></td>
+<td>Cluster onboarding</td>
 <td>Guided preflight for a new Zeus OS cluster — platform readiness, Cilium status check, and cluster info — then links into core navigation.</td>
 </tr>
 <tr>
-<td><a href="centers/patch-center.md">Patch Center</a></td>
+<td>Patch Center</td>
 <td>Windows and Linux patch readiness across running VMs — risk signals, maintenance-window links, and compliance handoff.</td>
 </tr>
 <tr>
-<td><a href="centers/plugins.md">Plugins</a></td>
+<td>Plugins</td>
 <td>Preview of partner and custom Zeus OS plugin categories. Install and uninstall are not available yet.</td>
 </tr>
 <tr>
-<td><a href="centers/reports.md">Reports</a></td>
+<td>Reports</td>
 <td>Executive and operational report catalog — shortcuts into health, protection, DR, security, network, cost, audit, and compliance exports.</td>
 </tr>
 <tr>
-<td><a href="centers/restore-wizard.md">Restore Wizard</a></td>
+<td>Restore Wizard</td>
 <td>Guided Velero restore — select a completed backup, configure target namespace and PV restore, then monitor restore phase to completion.</td>
 </tr>
 <tr>
-<td><a href="centers/support.md">Support</a></td>
+<td>Support</td>
 <td>Operator support hub — download a redacted diagnostics bundle and jump to health, debug, API docs, audit, and terminal tools.</td>
 </tr>
 <tr>
-<td><a href="centers/tasks.md">Task Center</a></td>
+<td>Task Center</td>
 <td>Long-running operations inbox — migrations, backups, and platform jobs with status, progress, and cancel when supported.</td>
 </tr>
 <tr>
-<td><a href="centers/time-machine.md">Time Machine</a></td>
+<td>Time Machine</td>
 <td>Cluster DVR and per-VM flight recorder — scrub recorded state over time. Frames come from the server-side sampler ring buffer.</td>
 </tr>
 <tr>
-<td><a href="centers/vm-groups.md">VM Groups</a></td>
+<td>VM Groups</td>
 <td>Label-based VM groups with bulk start, stop, and restart across matching members.</td>
 </tr>
 <tr>
-<td><a href="centers/war-room.md">War Room</a></td>
+<td>War Room</td>
 <td>Live incident assembly — active incident, affected VMs and nodes, recommended actions, pending remediations, and a warning-event feed in one place.</td>
 </tr>
 <tr>
-<td><a href="centers/workspace.md">Resource Canvas</a></td>
+<td>Resource Canvas</td>
 <td>Spatial map of compute, storage, networking, and AI entry points — click a node to open its window.</td>
 </tr>
 </tbody></table>
@@ -740,45 +741,45 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="settings/settings-advanced.md">Settings — Advanced</a></td>
+<td>Settings — Advanced</td>
 <td>Shortcuts into platform, debug, and developer tooling, plus keyboard shortcuts and build information.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-ai-providers.md">Settings — AI providers</a></td>
+<td>Settings — AI providers</td>
 <td>Register and manage the language-model providers that power Zeus OS AI features, plus routing rules, API keys, stored memory, and the prompt library.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-api-access.md">Settings — API access</a></td>
+<td>Settings — API access</td>
 <td>Everything needed to automate against Zeus OS: scoped API tokens, the OpenAPI specification, rate-limit behaviour, and the FinOps change audit.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-appearance.md">Settings — Appearance</a></td>
+<td>Settings — Appearance</td>
 <td>Control how the Zeus OS shell looks and behaves: Light or Dark theme, wallpaper, glass and motion effects, sidebar mode, and the dock.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-backup-dr.md">Settings — Backup &amp; DR</a></td>
+<td>Settings — Backup &amp; DR</td>
 <td>Configuration entry points for Velero backups and disaster recovery, linking settings to the operational backup centers.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-general.md">Settings — General</a></td>
+<td>Settings — General</td>
 <td>Server information and dashboard-wide preferences: what build you are running and how lists and cards behave for your account.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-network.md">Settings — Network</a></td>
+<td>Settings — Network</td>
 <td>Entry point for network-related configuration and the PacketWolf network-intelligence integration.</td>
 </tr>
 <tr>
-<td><a href="settings/settings-security.md">Settings — Security</a></td>
+<td>Settings — Security</td>
 <td>Security-related configuration surfaced in the UI: active product edition, identity and SSO panels, browser console access policy, and a link into the security overview.</td>
 </tr>
 <tr>
-<td><a href="settings/settings.md">Settings</a></td>
+<td>Settings</td>
 <td>Configure the Zeus OS experience and platform integrations: general, appearance, network, security, backup/DR, AI providers, API access, and advanced options.</td>
 </tr>
 </tbody></table>
 <hr>
 <p>157 guides. Regenerate this index with <code>node scripts/customer-docs/generate-guide-index.mjs</code>.</p>
-<p>Capability-oriented reference (not page-oriented): <a href="../../zeus-os-customer-feature-guide.md">Feature Guide</a>.</p>
+<p>Capability-oriented reference (not page-oriented): Features.</p>
 <hr>
 <h2>Favorites</h2>
 <h3>Purpose</h3>
@@ -809,10 +810,10 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./vms.md">Virtual Machines</a></li>
-<li><a href="./vm-workbench.md">VM workbench</a></li>
-<li><a href="../more/widgets.md">Widgets</a></li>
-<li><a href="../../PAGE_INDEX.md">Console Hub</a> — <code>/consolehub</code></li>
+<li>Virtual Machines</li>
+<li>VM workbench</li>
+<li>Widgets</li>
+<li>Console Hub — <code>/consolehub</code></li>
 </ul>
 <hr>
 <h2>Home (Mission Control)</h2>
@@ -842,11 +843,11 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/attention.md">Attention</a> — <code>/attention</code></li>
-<li><a href="vms.md">Virtual Machines</a> — <code>/vms</code></li>
-<li><a href="../observe/system-health.md">System Health</a> — <code>/system-health</code></li>
-<li><a href="../observe/incidents.md">Incidents</a> — <code>/incidents</code></li>
-<li><a href="../../PAGE_INDEX.md">Capacity</a> — <code>/capacity</code></li>
+<li>Attention — <code>/attention</code></li>
+<li>Virtual Machines — <code>/vms</code></li>
+<li>System Health — <code>/system-health</code></li>
+<li>Incidents — <code>/incidents</code></li>
+<li>Capacity — <code>/capacity</code></li>
 </ul>
 <hr>
 <h2>Instance types</h2>
@@ -876,9 +877,9 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vm-setup.md">VM setup</a></li>
-<li><a href="../cost/rightsizing.md">Rightsizing</a></li>
-<li><a href="../cluster/templates.md">Templates</a></li>
+<li>VM setup</li>
+<li>Rightsizing</li>
+<li>Templates</li>
 </ul>
 <hr>
 <h2>Compare VMs</h2>
@@ -908,8 +909,8 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vms.md">Virtual Machines</a></li>
-<li><a href="vm-workbench.md">VM workbench</a></li>
+<li>Virtual Machines</li>
+<li>VM workbench</li>
 </ul>
 <hr>
 <h2>VM setup (create a machine)</h2>
@@ -940,12 +941,12 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/windows-via-kryton.md">Windows via Kryton</a></li>
-<li><a href="instance-types.md">Instance types</a></li>
-<li><a href="../cluster/templates.md">Templates</a></li>
-<li><a href="vms.md">Virtual Machines</a></li>
-<li><a href="../cluster/datavolumes.md">DataVolumes</a></li>
-<li><a href="../cluster/image-factory.md">Image Factory</a></li>
+<li>Windows via Kryton</li>
+<li>Instance types</li>
+<li>Templates</li>
+<li>Virtual Machines</li>
+<li>DataVolumes</li>
+<li>Image Factory</li>
 </ul>
 <hr>
 <h2>VM workbench</h2>
@@ -978,10 +979,10 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vms.md">Virtual Machines</a></li>
-<li><a href="../consoles/overview.md">Consoles overview</a></li>
-<li><a href="../cluster/disk-manager.md">Disk Manager</a></li>
-<li><a href="../more/packetwolf.md">PacketWolf</a> — contain this VM’s traffic</li>
+<li>Virtual Machines</li>
+<li>Consoles overview</li>
+<li>Disk Manager</li>
+<li>PacketWolf — contain this VM’s traffic</li>
 </ul>
 <hr>
 <h2>VM fleets (VMIRS)</h2>
@@ -1011,8 +1012,8 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vms.md">Virtual Machines</a></li>
-<li><a href="../../PAGE_INDEX.md">AutoScaler</a> — <code>/autoscaler</code></li>
+<li>Virtual Machines</li>
+<li>AutoScaler — <code>/autoscaler</code></li>
 </ul>
 <hr>
 <h2>VM Instances (VMI)</h2>
@@ -1042,9 +1043,9 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vms.md">Virtual Machines</a></li>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
-<li><a href="../../PAGE_INDEX.md">Pods</a> — <code>/pods</code> for the virt-launcher pod</li>
+<li>Virtual Machines</li>
+<li>Live Migrations</li>
+<li>Pods — <code>/pods</code> for the virt-launcher pod</li>
 </ul>
 <hr>
 <h2>Virtual Machines</h2>
@@ -1075,10 +1076,10 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="vm-workbench.md">VM workbench</a></li>
-<li><a href="vm-setup.md">VM setup</a></li>
-<li><a href="vmis.md">VM Instances</a> — running VMI objects</li>
-<li><a href="vmirs.md">VM fleets</a> — instance-type fleets / VMIRS</li>
+<li>VM workbench</li>
+<li>VM setup</li>
+<li>VM Instances — running VMI objects</li>
+<li>VM fleets — instance-type fleets / VMIRS</li>
 <li>REST: <code>GET /api/v1/vms</code></li>
 </ul>
 <hr>
@@ -1108,8 +1109,8 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="overview.md">Consoles overview</a></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
+<li>Consoles overview</li>
+<li>Virtual Machines</li>
 </ul>
 <hr>
 <h2>Consoles &amp; remote access</h2>
@@ -1159,9 +1160,9 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
-<li><a href="consolehub.md">ConsoleHub</a></li>
-<li><a href="../../PAGE_INDEX.md">Terminal</a> — <code>/terminal</code> for cluster/pod shells</li>
+<li>VM workbench</li>
+<li>ConsoleHub</li>
+<li>Terminal — <code>/terminal</code> for cluster/pod shells</li>
 </ul>
 <hr>
 <h2>Blueprints</h2>
@@ -1193,10 +1194,10 @@
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./image-factory.md">Image Factory</a></li>
-<li><a href="./templates.md">Templates</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../../PAGE_INDEX.md">VM fleets</a> — <code>/vmirs</code></li>
+<li>Image Factory</li>
+<li>Templates</li>
+<li>VMs</li>
+<li>VM fleets — <code>/vmirs</code></li>
 </ul>
 <hr>
 <h2>Enterprise networking</h2>
@@ -1230,8 +1231,8 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./metallb-external-ips.md">MetalLB &amp; external IPs</a></li>
-<li><a href="../more/network-flow.md">Network hub (Firewall tab)</a></li>
+<li>MetalLB &amp; external IPs</li>
+<li>Network hub (Firewall tab)</li>
 </ul>
 <hr>
 <h2>Customization Profiles</h2>
@@ -1263,9 +1264,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vm-setup.md">VM setup</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="./templates.md">Templates</a></li>
+<li>VM setup</li>
+<li>VMs</li>
+<li>Templates</li>
 </ul>
 <hr>
 <h2>DataVolumes</h2>
@@ -1295,9 +1296,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vm-setup.md">VM setup</a></li>
-<li><a href="storage.md">Storage</a></li>
-<li><a href="../../PAGE_INDEX.md">Image Library</a> — <code>/image-library</code></li>
+<li>VM setup</li>
+<li>Storage</li>
+<li>Image Library — <code>/image-library</code></li>
 </ul>
 <hr>
 <h2>Device Plugins</h2>
@@ -1329,9 +1330,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./gpu.md">GPU Devices</a></li>
-<li><a href="./nodes.md">Nodes</a></li>
-<li><a href="./pods.md">Pods</a></li>
+<li>GPU Devices</li>
+<li>Nodes</li>
+<li>Pods</li>
 </ul>
 <hr>
 <h2>Disk Manager</h2>
@@ -1361,9 +1362,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="storage.md">Storage</a></li>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
-<li><a href="../../PAGE_INDEX.md">PVC Resize</a> — <code>/pvc-resize</code></li>
+<li>Storage</li>
+<li>VM workbench</li>
+<li>PVC Resize — <code>/pvc-resize</code></li>
 </ul>
 <hr>
 <h2>GPU Devices</h2>
@@ -1395,9 +1396,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./device-plugins.md">Device Plugins</a></li>
-<li><a href="./nodes.md">Nodes</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>Device Plugins</li>
+<li>Nodes</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>HPA</h2>
@@ -1429,9 +1430,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./vpa.md">VPA</a></li>
-<li><a href="./pods.md">Pods</a></li>
-<li><a href="../cost/rightsizing.md">Rightsizing</a></li>
+<li>VPA</li>
+<li>Pods</li>
+<li>Rightsizing</li>
 </ul>
 <hr>
 <h2>Image Factory</h2>
@@ -1449,7 +1450,7 @@ richer per-route traffic splitting and header matching</li>
 <ul>
 <li>Route: <code>/image-factory</code></li>
 <li>Nav: <strong>Cluster → Image Factory</strong></li>
-<li>Related: <code>/blueprints</code>, <code>/templates</code>, <code>/image-library</code>, <a href="./windows-via-kryton.md">Windows via Kryton</a></li>
+<li>Related: <code>/blueprints</code>, <code>/templates</code>, <code>/image-library</code>, Windows via Kryton</li>
 </ul>
 <h3>Operate from the console (UX)</h3>
 <ol>
@@ -1463,11 +1464,11 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./windows-via-kryton.md">Windows via Kryton</a></li>
-<li><a href="./blueprints.md">Blueprints</a></li>
-<li><a href="./templates.md">Templates</a></li>
-<li><a href="./image-library.md">Image Library</a></li>
-<li><a href="./image-registry.md">Image Registry</a></li>
+<li>Windows via Kryton</li>
+<li>Blueprints</li>
+<li>Templates</li>
+<li>Image Library</li>
+<li>Image Registry</li>
 </ul>
 <hr>
 <h2>Image Library</h2>
@@ -1499,10 +1500,10 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./datavolumes.md">DataVolumes</a></li>
-<li><a href="./image-factory.md">Image Factory</a></li>
-<li><a href="./templates.md">Templates</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>DataVolumes</li>
+<li>Image Factory</li>
+<li>Templates</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>Image Registry</h2>
@@ -1534,10 +1535,10 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./image-library.md">Image Library</a></li>
-<li><a href="./image-library.md">Image library</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vm-setup.md">VM setup</a></li>
+<li>Image Library</li>
+<li>Image library</li>
+<li>VMs</li>
+<li>VM setup</li>
 </ul>
 <hr>
 <h2>MetalLB &amp; external IPs</h2>
@@ -1569,9 +1570,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./services.md">Services</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
+<li>Services</li>
+<li>VMs</li>
+<li>VM workbench</li>
 </ul>
 <hr>
 <h2>Networks</h2>
@@ -1603,9 +1604,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="./device-plugins.md">Device Plugins</a></li>
-<li><a href="./metallb-external-ips.md">MetalLB &amp; external IPs</a></li>
+<li>VMs</li>
+<li>Device Plugins</li>
+<li>MetalLB &amp; external IPs</li>
 </ul>
 <hr>
 <h2>Nodes</h2>
@@ -1635,9 +1636,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
-<li><a href="../../PAGE_INDEX.md">Capacity</a> — <code>/capacity</code></li>
-<li><a href="../../PAGE_INDEX.md">Placement</a> — <code>/placement</code></li>
+<li>Live Migrations</li>
+<li>Capacity — <code>/capacity</code></li>
+<li>Placement — <code>/placement</code></li>
 </ul>
 <hr>
 <h2>Pods</h2>
@@ -1668,9 +1669,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vmis.md">VM Instances</a></li>
-<li><a href="nodes.md">Nodes</a></li>
-<li><a href="../../PAGE_INDEX.md">Events</a> — <code>/events</code></li>
+<li>VM Instances</li>
+<li>Nodes</li>
+<li>Events — <code>/events</code></li>
 </ul>
 <hr>
 <h2>Priority Classes</h2>
@@ -1702,9 +1703,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./runtime-classes.md">Runtime Classes</a></li>
-<li><a href="./taints.md">Taints</a></li>
-<li><a href="./pods.md">Pods</a></li>
+<li>Runtime Classes</li>
+<li>Taints</li>
+<li>Pods</li>
 </ul>
 <hr>
 <h2>PVC Resize</h2>
@@ -1736,9 +1737,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./storage.md">Storage</a></li>
-<li><a href="./disk-manager.md">Disk Manager</a></li>
-<li><a href="./datavolumes.md">DataVolumes</a></li>
+<li>Storage</li>
+<li>Disk Manager</li>
+<li>DataVolumes</li>
 </ul>
 <hr>
 <h2>Runtime Classes</h2>
@@ -1770,9 +1771,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./priority-classes.md">Priority Classes</a></li>
-<li><a href="./pods.md">Pods</a></li>
-<li><a href="./nodes.md">Nodes</a></li>
+<li>Priority Classes</li>
+<li>Pods</li>
+<li>Nodes</li>
 </ul>
 <hr>
 <h2>Services</h2>
@@ -1804,9 +1805,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./metallb-external-ips.md">MetalLB &amp; external IPs</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="./pods.md">Pods</a></li>
+<li>MetalLB &amp; external IPs</li>
+<li>VMs</li>
+<li>Pods</li>
 </ul>
 <hr>
 <h2>Storage</h2>
@@ -1836,10 +1837,10 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="disk-manager.md">Disk Manager</a></li>
-<li><a href="datavolumes.md">DataVolumes</a></li>
-<li><a href="../../PAGE_INDEX.md">PVC Resize</a> — <code>/pvc-resize</code></li>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
+<li>Disk Manager</li>
+<li>DataVolumes</li>
+<li>PVC Resize — <code>/pvc-resize</code></li>
+<li>VM workbench</li>
 </ul>
 <hr>
 <h2>Taints</h2>
@@ -1871,9 +1872,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./nodes.md">Nodes</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="./priority-classes.md">Priority Classes</a></li>
+<li>Nodes</li>
+<li>VMs</li>
+<li>Priority Classes</li>
 </ul>
 <hr>
 <h2>Templates</h2>
@@ -1890,7 +1891,7 @@ richer per-route traffic splitting and header matching</li>
 <ul>
 <li>Route: <code>/templates</code></li>
 <li>Nav: <strong>Cluster → Templates</strong></li>
-<li>Related: <a href="./windows-via-kryton.md">Windows via Kryton</a></li>
+<li>Related: Windows via Kryton</li>
 </ul>
 <h3>Operate from the console (UX)</h3>
 <ol>
@@ -1903,11 +1904,11 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./windows-via-kryton.md">Windows via Kryton</a></li>
-<li><a href="../core/vm-setup.md">VM setup</a></li>
-<li><a href="./image-factory.md">Image Factory</a></li>
-<li><a href="../../PAGE_INDEX.md">Customization Profiles</a> — <code>/customization-profiles</code></li>
-<li><a href="../../PAGE_INDEX.md">Blueprints</a> — <code>/blueprints</code></li>
+<li>Windows via Kryton</li>
+<li>VM setup</li>
+<li>Image Factory</li>
+<li>Customization Profiles — <code>/customization-profiles</code></li>
+<li>Blueprints — <code>/blueprints</code></li>
 </ul>
 <hr>
 <h2>VPA</h2>
@@ -1939,9 +1940,9 @@ richer per-route traffic splitting and header matching</li>
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./hpa.md">HPA</a></li>
-<li><a href="./pods.md">Pods</a></li>
-<li><a href="../cost/rightsizing.md">Rightsizing</a></li>
+<li>HPA</li>
+<li>Pods</li>
+<li>Rightsizing</li>
 </ul>
 <hr>
 <h2>Windows via Kryton</h2>
@@ -2018,7 +2019,7 @@ make harden-lab H=&lt;host&gt; U=&lt;user&gt;
 <pre><code class="language-bash">TOKEN=$(ssh &lt;user&gt;@&lt;host&gt; &#39;cat ~/.kryton/lab.token&#39;)
 kubectl -n zeus-os create secret generic zeus-os-kryton-apikey \
   --from-literal=api-key=&quot;$TOKEN&quot; --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade zeus-os ./chart -n zeus-os --reuse-values \
+helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 -n zeus-os --reuse-values \
   --set-string config.krytonUrl=http://&lt;host&gt;:9088 \
   --set-string config.krytonApiKeySecretName=zeus-os-kryton-apikey \
   --set-string config.krytonProject=default \
@@ -2144,9 +2145,8 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 (hours); Microsoft media/licensing remains operator responsibility.</p>
 <h3>Related</h3>
 <ul>
-<li><a href="../../../features/WINDOWS_ENTERPRISE.md">WINDOWS_ENTERPRISE.md</a></li>
-<li><a href="./image-factory.md">Image Factory</a></li>
-<li><a href="../run/windows-licensing.md">Windows Licensing</a></li>
+<li>Image Factory</li>
+<li>Windows Licensing</li>
 </ul>
 <hr>
 <h2>Alerts</h2>
@@ -2220,9 +2220,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./incidents.md">Incidents</a></li>
-<li><a href="./monitoring.md">Monitoring Targets</a></li>
-<li><a href="./system-health.md">System Health</a></li>
+<li>Incidents</li>
+<li>Monitoring Targets</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>APM</h2>
@@ -2254,10 +2254,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./slo-manager.md">SLO Manager</a></li>
-<li><a href="./logs-explorer.md">Logs Explorer</a></li>
-<li><a href="./custom-metrics.md">Custom Metrics</a></li>
-<li><a href="./incidents.md">Incidents</a></li>
+<li>SLO Manager</li>
+<li>Logs Explorer</li>
+<li>Custom Metrics</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>Attention</h2>
@@ -2289,10 +2289,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/home.md">Home</a> — <code>/</code></li>
-<li><a href="./incidents.md">Incidents</a> — <code>/incidents</code></li>
-<li><a href="./system-health.md">System Health</a> — <code>/system-health</code></li>
-<li><a href="./events.md">Events</a> — <code>/events</code></li>
+<li>Home — <code>/</code></li>
+<li>Incidents — <code>/incidents</code></li>
+<li>System Health — <code>/system-health</code></li>
+<li>Events — <code>/events</code></li>
 </ul>
 <hr>
 <h2>Capacity</h2>
@@ -2324,10 +2324,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./forecasting.md">Forecasting</a></li>
-<li><a href="./heatmap.md">Resource Heatmap</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../cost/cost-intelligence.md">Cost Intelligence</a></li>
+<li>Forecasting</li>
+<li>Resource Heatmap</li>
+<li>Nodes</li>
+<li>Cost Intelligence</li>
 </ul>
 <hr>
 <h2>Containers</h2>
@@ -2360,10 +2360,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/pods.md">Pods</a></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../core/vmis.md">VM Instances</a></li>
-<li><a href="./logs-explorer.md">Logs Explorer</a></li>
+<li>Pods</li>
+<li>Virtual Machines</li>
+<li>VM Instances</li>
+<li>Logs Explorer</li>
 </ul>
 <hr>
 <h2>Custom Metrics</h2>
@@ -2395,9 +2395,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./monitoring.md">Monitoring Targets</a></li>
-<li><a href="./apm.md">APM</a></li>
-<li><a href="./slo-manager.md">SLO Manager</a></li>
+<li>Monitoring Targets</li>
+<li>APM</li>
+<li>SLO Manager</li>
 </ul>
 <hr>
 <h2>Events</h2>
@@ -2465,8 +2465,8 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./incidents.md">Incidents</a></li>
-<li><a href="./system-health.md">System Health</a></li>
+<li>Incidents</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>Forecasting</h2>
@@ -2498,10 +2498,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./capacity.md">Capacity</a></li>
-<li><a href="./heatmap.md">Resource Heatmap</a></li>
-<li><a href="../cost/cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="./vm-monitor.md">VM Monitor</a></li>
+<li>Capacity</li>
+<li>Resource Heatmap</li>
+<li>Cost Intelligence</li>
+<li>VM Monitor</li>
 </ul>
 <hr>
 <h2>Resource Heatmap</h2>
@@ -2533,10 +2533,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./capacity.md">Capacity</a></li>
-<li><a href="./vm-monitor.md">VM Monitor</a></li>
-<li><a href="./forecasting.md">Forecasting</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
+<li>Capacity</li>
+<li>VM Monitor</li>
+<li>Forecasting</li>
+<li>Nodes</li>
 </ul>
 <hr>
 <h2>Host Info</h2>
@@ -2568,9 +2568,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./network-info.md">Network Info</a></li>
-<li><a href="./system-health.md">System Health</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
+<li>Network Info</li>
+<li>System Health</li>
+<li>Nodes</li>
 </ul>
 <hr>
 <h2>Incident chat</h2>
@@ -2602,10 +2602,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./incidents.md">Incidents</a></li>
-<li><a href="./system-health.md">System Health</a></li>
-<li><a href="./alerting.md">Alerts</a></li>
-<li><a href="../../PAGE_INDEX.md">War Room</a> — <code>/war-room</code></li>
+<li>Incidents</li>
+<li>System Health</li>
+<li>Alerts</li>
+<li>War Room — <code>/war-room</code></li>
 </ul>
 <hr>
 <h2>Incidents</h2>
@@ -2636,9 +2636,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="system-health.md">System Health</a></li>
-<li><a href="../../PAGE_INDEX.md">Auto-Remediation</a> — <code>/auto-remediation</code></li>
-<li><a href="../../PAGE_INDEX.md">Events</a> — <code>/events</code></li>
+<li>System Health</li>
+<li>Auto-Remediation — <code>/auto-remediation</code></li>
+<li>Events — <code>/events</code></li>
 </ul>
 <hr>
 <h2>Logs Explorer</h2>
@@ -2670,10 +2670,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./containers.md">Containers</a></li>
-<li><a href="../cluster/pods.md">Pods</a></li>
-<li><a href="./apm.md">APM</a></li>
-<li><a href="./events.md">Events</a></li>
+<li>Containers</li>
+<li>Pods</li>
+<li>APM</li>
+<li>Events</li>
 </ul>
 <hr>
 <h2>Monitoring Targets</h2>
@@ -2705,9 +2705,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./vm-monitor.md">VM Monitor</a></li>
-<li><a href="./custom-metrics.md">Custom Metrics</a></li>
-<li><a href="./system-health.md">System Health</a></li>
+<li>VM Monitor</li>
+<li>Custom Metrics</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>Network Info</h2>
@@ -2739,10 +2739,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./host.md">Host Info</a></li>
-<li><a href="../more/packetwolf.md">PacketWolf</a></li>
-<li><a href="../core/vm-workbench.md">VM Workbench</a></li>
-<li><a href="../more/topology.md">Topology</a></li>
+<li>Host Info</li>
+<li>PacketWolf</li>
+<li>VM Workbench</li>
+<li>Topology</li>
 </ul>
 <hr>
 <h2>SLO Manager</h2>
@@ -2774,10 +2774,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./apm.md">APM</a></li>
-<li><a href="./custom-metrics.md">Custom Metrics</a></li>
-<li><a href="./alerting.md">Alerts</a></li>
-<li><a href="./incidents.md">Incidents</a></li>
+<li>APM</li>
+<li>Custom Metrics</li>
+<li>Alerts</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>System Health</h2>
@@ -2807,9 +2807,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/home.md">Home</a></li>
-<li><a href="incidents.md">Incidents</a></li>
-<li><a href="../../PAGE_INDEX.md">Alerts</a> — <code>/alerting</code></li>
+<li>Home</li>
+<li>Incidents</li>
+<li>Alerts — <code>/alerting</code></li>
 </ul>
 <hr>
 <h2>VM Monitor</h2>
@@ -2841,10 +2841,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../core/vm-workbench.md">VM Workbench</a></li>
-<li><a href="./heatmap.md">Resource Heatmap</a></li>
-<li><a href="./monitoring.md">Monitoring Targets</a></li>
+<li>Virtual Machines</li>
+<li>VM Workbench</li>
+<li>Resource Heatmap</li>
+<li>Monitoring Targets</li>
 </ul>
 <hr>
 <h2>AutoScaler</h2>
@@ -2876,10 +2876,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./cluster-autoscaling.md">Cluster Autoscale</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vm-workbench.md">VM Workbench</a></li>
-<li><a href="./operations.md">Operations</a></li>
+<li>Cluster Autoscale</li>
+<li>VMs</li>
+<li>VM Workbench</li>
+<li>Operations</li>
 </ul>
 <hr>
 <h2>Backup Wizard</h2>
@@ -2910,9 +2910,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="velero.md">Velero</a></li>
-<li><a href="snapshots.md">Snapshots</a></li>
-<li><a href="../../PAGE_INDEX.md">Disaster Recovery</a> — <code>/disaster-recovery</code></li>
+<li>Velero</li>
+<li>Snapshots</li>
+<li>Disaster Recovery — <code>/disaster-recovery</code></li>
 </ul>
 <hr>
 <h2>Cluster Autoscale</h2>
@@ -2944,10 +2944,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./autoscaler.md">AutoScaler</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="./node-drain.md">Node Drain</a></li>
-<li><a href="./operations.md">Operations</a></li>
+<li>AutoScaler</li>
+<li>Nodes</li>
+<li>Node Drain</li>
+<li>Operations</li>
 </ul>
 <hr>
 <h2>Live Migrations</h2>
@@ -2978,9 +2978,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../../PAGE_INDEX.md">Node Drain</a> — <code>/node-drain</code></li>
-<li><a href="../core/vmis.md">VM Instances</a></li>
+<li>Nodes</li>
+<li>Node Drain — <code>/node-drain</code></li>
+<li>VM Instances</li>
 </ul>
 <hr>
 <h2>Node Drain</h2>
@@ -3012,10 +3012,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="./migrations.md">Live Migrations</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../security/pdb.md">Pod Disruption Budgets</a></li>
+<li>Nodes</li>
+<li>Live Migrations</li>
+<li>VMs</li>
+<li>Pod Disruption Budgets</li>
 </ul>
 <hr>
 <h2>Operations</h2>
@@ -3048,11 +3048,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/events.md">Events (Scheduled ops tab)</a></li>
-<li><a href="./snapshots.md">Snapshots</a></li>
-<li><a href="./backup-wizard.md">Backup Wizard</a></li>
-<li><a href="../security/users.md">Users</a></li>
-<li><a href="../observe/alerting.md">Alerting (Prometheus tab)</a></li>
+<li>Events (Scheduled ops tab)</li>
+<li>Snapshots</li>
+<li>Backup Wizard</li>
+<li>Users</li>
+<li>Alerting (Prometheus tab)</li>
 </ul>
 <hr>
 <h2>Snapshots</h2>
@@ -3082,9 +3082,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="backup-wizard.md">Backup Wizard</a></li>
-<li><a href="velero.md">Velero</a></li>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
+<li>Backup Wizard</li>
+<li>Velero</li>
+<li>VM workbench</li>
 </ul>
 <hr>
 <h2>Velero</h2>
@@ -3115,9 +3115,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="backup-wizard.md">Backup Wizard</a></li>
-<li><a href="snapshots.md">Snapshots</a></li>
-<li><a href="../../PAGE_INDEX.md">Disaster Recovery</a></li>
+<li>Backup Wizard</li>
+<li>Snapshots</li>
+<li>Disaster Recovery</li>
 </ul>
 <hr>
 <h2>Windows Licensing</h2>
@@ -3149,10 +3149,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vm-workbench.md">VM Workbench</a></li>
-<li><a href="../security/compliance.md">Compliance</a></li>
-<li><a href="../security/security.md">Security</a></li>
+<li>VMs</li>
+<li>VM Workbench</li>
+<li>Compliance</li>
+<li>Security</li>
 </ul>
 <hr>
 <h2>Workflows</h2>
@@ -3184,9 +3184,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/events.md">Events (Scheduled ops tab)</a></li>
-<li><a href="./operations.md">Operations</a></li>
-<li><a href="../security/change-approval.md">Change Approval</a></li>
+<li>Events (Scheduled ops tab)</li>
+<li>Operations</li>
+<li>Change Approval</li>
 </ul>
 <hr>
 <h2>Admission control</h2>
@@ -3218,10 +3218,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./opa.md">OPA Gatekeeper</a></li>
-<li><a href="./security.md">Security</a></li>
-<li><a href="./image-scanning.md">Image Scanning</a></li>
-<li><a href="./compliance.md">Compliance</a></li>
+<li>OPA Gatekeeper</li>
+<li>Security</li>
+<li>Image Scanning</li>
+<li>Compliance</li>
 </ul>
 <hr>
 <h2>Affinity Rules</h2>
@@ -3253,11 +3253,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../run/node-drain.md">Node Drain</a></li>
-<li><a href="./pdb.md">Pod Disruption Budgets</a></li>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
-<li><a href="../../PAGE_INDEX.md">Taints &amp; Tolerations</a> — <code>/taints</code></li>
+<li>Nodes</li>
+<li>Node Drain</li>
+<li>Pod Disruption Budgets</li>
+<li>Live Migrations</li>
+<li>Taints &amp; Tolerations — <code>/taints</code></li>
 </ul>
 <hr>
 <h2>Certificates</h2>
@@ -3289,10 +3289,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./security.md">Security</a></li>
-<li><a href="./compliance.md">Compliance</a></li>
-<li><a href="./external-secrets.md">External Secrets</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>Security</li>
+<li>Compliance</li>
+<li>External Secrets</li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>Change Approval</h2>
@@ -3324,11 +3324,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./security.md">Security</a></li>
-<li><a href="../observe/events.md">Events (Audit log tab)</a></li>
-<li><a href="./users.md">Users</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
+<li>Security</li>
+<li>Events (Audit log tab)</li>
+<li>Users</li>
+<li>VMs</li>
+<li>Live Migrations</li>
 </ul>
 <hr>
 <h2>Compliance</h2>
@@ -3360,11 +3360,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./security.md">Security</a></li>
-<li><a href="../observe/events.md">Events (Audit log tab)</a></li>
-<li><a href="./image-scanning.md">Image Scanning</a></li>
-<li><a href="../run/snapshots.md">Snapshots</a></li>
-<li><a href="../../PAGE_INDEX.md">Compliance Frameworks</a> — <code>/compliance?tab=frameworks</code></li>
+<li>Security</li>
+<li>Events (Audit log tab)</li>
+<li>Image Scanning</li>
+<li>Snapshots</li>
+<li>Compliance Frameworks — <code>/compliance?tab=frameworks</code></li>
 </ul>
 <hr>
 <h2>External Secrets</h2>
@@ -3396,10 +3396,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./certificates.md">Certificates</a></li>
-<li><a href="./security.md">Security</a></li>
-<li><a href="./users.md">Users</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>Certificates</li>
+<li>Security</li>
+<li>Users</li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>Image Scanning</h2>
@@ -3431,10 +3431,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./security.md">Security</a></li>
-<li><a href="./admission-control.md">Admission Control</a></li>
-<li><a href="./compliance.md">Compliance</a></li>
-<li><a href="./opa.md">OPA Gatekeeper</a></li>
+<li>Security</li>
+<li>Admission Control</li>
+<li>Compliance</li>
+<li>OPA Gatekeeper</li>
 </ul>
 <hr>
 <h2>OPA Gatekeeper</h2>
@@ -3466,10 +3466,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./admission-control.md">Admission Control</a></li>
-<li><a href="./security.md">Security</a></li>
-<li><a href="./compliance.md">Compliance</a></li>
-<li><a href="../more/network-flow.md">Network hub (Policy builder tab)</a></li>
+<li>Admission Control</li>
+<li>Security</li>
+<li>Compliance</li>
+<li>Network hub (Policy builder tab)</li>
 </ul>
 <hr>
 <h2>PDB</h2>
@@ -3501,10 +3501,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/node-drain.md">Node Drain</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="./affinity-rules.md">Affinity Rules</a></li>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
+<li>Node Drain</li>
+<li>Nodes</li>
+<li>Affinity Rules</li>
+<li>Live Migrations</li>
 </ul>
 <hr>
 <h2>Security</h2>
@@ -3535,10 +3535,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../more/packetwolf.md">PacketWolf</a></li>
-<li><a href="../observe/events.md">Events → Audit log tab</a> — <code>/events?tab=audit</code></li>
-<li><a href="../../PAGE_INDEX.md">Compliance</a> — <code>/compliance</code></li>
-<li><a href="../../PAGE_INDEX.md">Users</a> — <code>/users</code></li>
+<li>PacketWolf</li>
+<li>Events → Audit log tab — <code>/events?tab=audit</code></li>
+<li>Compliance — <code>/compliance</code></li>
+<li>Users — <code>/users</code></li>
 </ul>
 <hr>
 <h2>Tenancy</h2>
@@ -3570,10 +3570,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./users.md">Users</a></li>
-<li><a href="./security.md">Security</a></li>
-<li><a href="../run/operations.md">Operations</a></li>
-<li><a href="../observe/events.md">Events (Audit log tab)</a></li>
+<li>Users</li>
+<li>Security</li>
+<li>Operations</li>
+<li>Events (Audit log tab)</li>
 </ul>
 <hr>
 <h2>Users</h2>
@@ -3605,11 +3605,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./security.md">Security</a></li>
-<li><a href="../observe/events.md">Events (Audit log tab)</a></li>
-<li><a href="./tenancy.md">Tenancy</a></li>
-<li><a href="./change-approval.md">Change Approval</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>Security</li>
+<li>Events (Audit log tab)</li>
+<li>Tenancy</li>
+<li>Change Approval</li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>Budget Alerts</h2>
@@ -3640,12 +3640,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./cost-allocation.md">Cost Allocation</a></li>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="../observe/alerting.md">Alerting (Channels tab)</a></li>
+<li>Cost Allocation</li>
+<li>Costs</li>
+<li>Cost Intelligence</li>
+<li>Alerting (Channels tab)</li>
 </ul>
-<p>Details: <a href="../../../features/FINOPS_PRICING.md">FINOPS_PRICING.md</a>.</p>
 <hr>
 <h2>Chargeback</h2>
 <h3>Purpose</h3>
@@ -3675,10 +3674,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./cost-allocation.md">Cost Allocation</a></li>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="./budget-alerts.md">Budget Alerts</a></li>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
+<li>Cost Allocation</li>
+<li>Costs</li>
+<li>Budget Alerts</li>
+<li>Cost Intelligence</li>
 </ul>
 <hr>
 <h2>Cost Allocation</h2>
@@ -3710,10 +3709,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="./chargeback.md">Chargeback</a> — alias to this page</li>
-<li><a href="./budget-alerts.md">Budget Alerts</a></li>
+<li>Costs</li>
+<li>Cost Intelligence</li>
+<li>Chargeback — alias to this page</li>
+<li>Budget Alerts</li>
 </ul>
 <hr>
 <h2>Cost Estimator</h2>
@@ -3745,10 +3744,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="./cost-allocation.md">Cost Allocation</a></li>
-<li><a href="../core/instance-types.md">Instance types</a></li>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
+<li>Costs</li>
+<li>Cost Allocation</li>
+<li>Instance types</li>
+<li>Cost Intelligence</li>
 </ul>
 <hr>
 <h2>Cost Intelligence</h2>
@@ -3779,9 +3778,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="rightsizing.md">Rightsizing</a></li>
-<li><a href="../../PAGE_INDEX.md">Cost Allocation</a> — <code>/cost-allocation</code></li>
-<li><a href="../../PAGE_INDEX.md">Capacity</a> — <code>/capacity</code></li>
+<li>Rightsizing</li>
+<li>Cost Allocation — <code>/cost-allocation</code></li>
+<li>Capacity — <code>/capacity</code></li>
 </ul>
 <hr>
 <h2>Costs</h2>
@@ -3813,10 +3812,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="./cost-allocation.md">Cost Allocation</a></li>
-<li><a href="./rightsizing.md">Rightsizing</a></li>
-<li><a href="./budget-alerts.md">Budget Alerts</a></li>
+<li>Cost Intelligence</li>
+<li>Cost Allocation</li>
+<li>Rightsizing</li>
+<li>Budget Alerts</li>
 </ul>
 <hr>
 <h2>Rightsizing</h2>
@@ -3846,9 +3845,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="cost-intelligence.md">Cost Intelligence</a></li>
-<li><a href="../core/instance-types.md">Instance types</a></li>
-<li><a href="../../PAGE_INDEX.md">Optimization</a> — <code>/optimization</code></li>
+<li>Cost Intelligence</li>
+<li>Instance types</li>
+<li>Optimization — <code>/optimization</code></li>
 </ul>
 <hr>
 <h2>SLA Dashboard</h2>
@@ -3880,10 +3879,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="../../PAGE_INDEX.md">Incidents</a> — <code>/incidents</code></li>
+<li>Virtual Machines</li>
+<li>System Health</li>
+<li>Costs</li>
+<li>Incidents — <code>/incidents</code></li>
 </ul>
 <hr>
 <h2>Spot Savings</h2>
@@ -3914,10 +3913,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../../PAGE_INDEX.md">Optimization</a> — <code>/optimization</code></li>
-<li><a href="./costs.md">Costs</a></li>
-<li><a href="./rightsizing.md">Rightsizing</a></li>
-<li><a href="./cost-intelligence.md">Cost Intelligence</a></li>
+<li>Optimization — <code>/optimization</code></li>
+<li>Costs</li>
+<li>Rightsizing</li>
+<li>Cost Intelligence</li>
 </ul>
 <hr>
 <h2>AI Center</h2>
@@ -3947,9 +3946,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li><a href="../../PAGE_INDEX.md">Auto-Remediation</a> — <code>/auto-remediation</code></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>Incidents</li>
+<li>Auto-Remediation — <code>/auto-remediation</code></li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>Anomaly Detector</h2>
@@ -3981,10 +3980,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./auto-remediation.md">Auto-Remediation</a></li>
-<li><a href="./ai-center.md">AI Center</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>Auto-Remediation</li>
+<li>AI Center</li>
+<li>Incidents</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>API Docs</h2>
@@ -4016,9 +4015,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./api-playground.md">API Playground</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="./terminal.md">Terminal</a></li>
+<li>API Playground</li>
+<li>Settings</li>
+<li>Terminal</li>
 </ul>
 <hr>
 <h2>API Playground</h2>
@@ -4050,9 +4049,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./api-docs.md">API Docs</a></li>
-<li><a href="./debug.md">Debug</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>API Docs</li>
+<li>Debug</li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>ArgoCD</h2>
@@ -4084,8 +4083,8 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./gitops.md">GitOps</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>GitOps</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>Auto-Remediation</h2>
@@ -4117,11 +4116,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./anomaly-detector.md">Anomaly Detector</a></li>
-<li><a href="./ai-center.md">AI Center</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li><a href="../run/migrations.md">Migrations</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>Anomaly Detector</li>
+<li>AI Center</li>
+<li>Incidents</li>
+<li>Migrations</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>Catalog</h2>
@@ -4153,10 +4152,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="./topology.md">Topology</a></li>
-<li><a href="../../PAGE_INDEX.md">Helm Releases</a> — <code>/helm</code></li>
+<li>Velero</li>
+<li>Settings</li>
+<li>Topology</li>
+<li>Helm Releases — <code>/helm</code></li>
 </ul>
 <hr>
 <h2>Chaos Engineering</h2>
@@ -4188,10 +4187,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./auto-remediation.md">Auto-Remediation</a></li>
-<li><a href="./perf-testing.md">Performance Testing</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
+<li>Auto-Remediation</li>
+<li>Performance Testing</li>
+<li>VMs</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>CI/CD</h2>
@@ -4223,9 +4222,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./progressive-delivery.md">Progressive Delivery</a></li>
-<li><a href="./deployment-strategies.md">Deployment Strategies</a></li>
-<li><a href="../../PAGE_INDEX.md">GitOps Sync</a> — <code>/gitops</code></li>
+<li>Progressive Delivery</li>
+<li>Deployment Strategies</li>
+<li>GitOps Sync — <code>/gitops</code></li>
 </ul>
 <hr>
 <h2>Cilium CNI</h2>
@@ -4257,9 +4256,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./network-flow.md">Network Flow</a></li>
-<li><a href="./packetwolf.md">PacketWolf VM Guard</a></li>
-<li><a href="../security/security.md">Security</a></li>
+<li>Network Flow</li>
+<li>PacketWolf VM Guard</li>
+<li>Security</li>
 </ul>
 <hr>
 <h2>Cluster Upgrade</h2>
@@ -4291,10 +4290,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="./disaster-recovery.md">Disaster Recovery</a></li>
-<li><a href="../run/migrations.md">Migrations</a></li>
+<li>Nodes</li>
+<li>Velero</li>
+<li>Disaster Recovery</li>
+<li>Migrations</li>
 </ul>
 <hr>
 <h2>Database Ops</h2>
@@ -4326,9 +4325,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../centers/backup-dr.md">Backup &amp; DR</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="../centers/applications.md">Application Center</a></li>
+<li>Backup &amp; DR</li>
+<li>Velero</li>
+<li>Application Center</li>
 </ul>
 <hr>
 <h2>Debug</h2>
@@ -4360,10 +4359,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./kernel.md">Kernel Info</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="./api-playground.md">API Playground</a></li>
-<li><a href="../../PAGE_INDEX.md">Host Info</a> — <code>/host</code></li>
+<li>Kernel Info</li>
+<li>System Health</li>
+<li>API Playground</li>
+<li>Host Info — <code>/host</code></li>
 </ul>
 <hr>
 <h2>Dependencies</h2>
@@ -4395,10 +4394,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./topology.md">Topology</a></li>
-<li><a href="./network-flow.md">Network Flow</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
+<li>Topology</li>
+<li>Network Flow</li>
+<li>VMs</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>Deployment Strategies</h2>
@@ -4430,9 +4429,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./progressive-delivery.md">Progressive Delivery</a></li>
-<li><a href="./cicd.md">CI/CD</a></li>
-<li><a href="./helm.md">Helm Releases</a></li>
+<li>Progressive Delivery</li>
+<li>CI/CD</li>
+<li>Helm Releases</li>
 </ul>
 <hr>
 <h2>Disaster Recovery</h2>
@@ -4464,10 +4463,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="./multi-cluster.md">Multi-Cluster</a></li>
-<li><a href="../run/snapshots.md">Snapshots</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
+<li>Velero</li>
+<li>Multi-Cluster</li>
+<li>Snapshots</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>DNS</h2>
@@ -4499,10 +4498,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="./packetwolf.md">PacketWolf VM Guard</a></li>
-<li><a href="../../PAGE_INDEX.md">Pods</a> — <code>/pods</code></li>
-<li><a href="../../PAGE_INDEX.md">Network Flow</a> — <code>/network-flow</code></li>
+<li>Virtual Machines</li>
+<li>PacketWolf VM Guard</li>
+<li>Pods — <code>/pods</code></li>
+<li>Network Flow — <code>/network-flow</code></li>
 </ul>
 <hr>
 <h2>GitOps</h2>
@@ -4534,9 +4533,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./argocd.md">ArgoCD</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vmis.md">VMIs</a></li>
+<li>ArgoCD</li>
+<li>VMs</li>
+<li>VMIs</li>
 </ul>
 <hr>
 <h2>Helm Releases</h2>
@@ -4568,9 +4567,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./operators.md">Operators</a></li>
-<li><a href="./kustomize.md">Kustomize</a></li>
-<li><a href="./deployment-strategies.md">Deployment Strategies</a></li>
+<li>Operators</li>
+<li>Kustomize</li>
+<li>Deployment Strategies</li>
 </ul>
 <hr>
 <h2>IaC</h2>
@@ -4602,9 +4601,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./kustomize.md">Kustomize</a></li>
-<li><a href="../centers/developer-center.md">Developer Center</a></li>
-<li><a href="../../PAGE_INDEX.md">GitOps Sync</a> — <code>/gitops</code></li>
+<li>Kustomize</li>
+<li>Developer Center</li>
+<li>GitOps Sync — <code>/gitops</code></li>
 </ul>
 <hr>
 <h2>Kernel Info</h2>
@@ -4636,9 +4635,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./debug.md">Debug</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="../../PAGE_INDEX.md">Host Info</a> — <code>/host</code></li>
+<li>Debug</li>
+<li>System Health</li>
+<li>Host Info — <code>/host</code></li>
 </ul>
 <hr>
 <h2>Kustomize</h2>
@@ -4670,9 +4669,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./iac.md">IaC</a></li>
-<li><a href="./helm.md">Helm Releases</a></li>
-<li><a href="../../PAGE_INDEX.md">GitOps Sync</a> — <code>/gitops</code></li>
+<li>IaC</li>
+<li>Helm Releases</li>
+<li>GitOps Sync — <code>/gitops</code></li>
 </ul>
 <hr>
 <h2>Multi-Cluster</h2>
@@ -4704,10 +4703,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./disaster-recovery.md">Disaster Recovery</a></li>
-<li><a href="./network-flow.md">Network Flow</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
+<li>Disaster Recovery</li>
+<li>Network Flow</li>
+<li>Velero</li>
+<li>Nodes</li>
 </ul>
 <hr>
 <h2>Network Flow</h2>
@@ -4739,11 +4738,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./packetwolf.md">PacketWolf VM Guard</a></li>
-<li><a href="./cilium.md">Cilium CNI</a></li>
-<li><a href="./dependencies.md">Dependencies</a></li>
-<li><a href="../security/security.md">Security</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
+<li>PacketWolf VM Guard</li>
+<li>Cilium CNI</li>
+<li>Dependencies</li>
+<li>Security</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>NLP Command</h2>
@@ -4775,9 +4774,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./ai-center.md">AI Center</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="../core/vmis.md">VMIs</a></li>
+<li>AI Center</li>
+<li>VMs</li>
+<li>VMIs</li>
 </ul>
 <hr>
 <h2>Operators</h2>
@@ -4809,9 +4808,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./helm.md">Helm Releases</a></li>
-<li><a href="../centers/kubernetes.md">Kubernetes Center</a></li>
-<li><a href="../centers/approvals.md">Approvals</a></li>
+<li>Helm Releases</li>
+<li>Kubernetes Center</li>
+<li>Approvals</li>
 </ul>
 <hr>
 <h2>Optimization</h2>
@@ -4843,10 +4842,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cost/rightsizing.md">Rightsizing</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
-<li><a href="./anomaly-detector.md">Anomaly Detector</a></li>
-<li><a href="../../PAGE_INDEX.md">Cost Intelligence</a> — <code>/cost-intelligence</code></li>
+<li>Rightsizing</li>
+<li>VMs</li>
+<li>Anomaly Detector</li>
+<li>Cost Intelligence — <code>/cost-intelligence</code></li>
 </ul>
 <hr>
 <h2>PacketWolf VM Guard</h2>
@@ -4877,10 +4876,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../../PAGE_INDEX.md">Network Flow</a> — <code>/network-flow</code></li>
-<li><a href="../security/security.md">Security</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li>Deep dive: <a href="../../../PACKETWOLF_VM_SHIELD.md">PACKETWOLF_VM_SHIELD.md</a></li>
+<li>Network Flow — <code>/network-flow</code></li>
+<li>Security</li>
+<li>Incidents</li>
 </ul>
 <hr>
 <h2>Performance Testing</h2>
@@ -4912,9 +4910,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./chaos-engineering.md">Chaos Engineering</a></li>
-<li><a href="./optimization.md">Optimization</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
+<li>Chaos Engineering</li>
+<li>Optimization</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>Placement Advisor</h2>
@@ -4946,10 +4944,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./placement.md">Placement</a></li>
-<li><a href="./topology-manager.md">Topology Mgr</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../run/migrations.md">Migrations</a></li>
+<li>Placement</li>
+<li>Topology Mgr</li>
+<li>Nodes</li>
+<li>Migrations</li>
 </ul>
 <hr>
 <h2>Placement</h2>
@@ -4981,10 +4979,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./placement-advisor.md">Placement Advisor</a></li>
-<li><a href="./topology-manager.md">Topology Mgr</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="../core/vms.md">VMs</a></li>
+<li>Placement Advisor</li>
+<li>Topology Mgr</li>
+<li>Nodes</li>
+<li>VMs</li>
 </ul>
 <hr>
 <h2>Progressive Delivery</h2>
@@ -5016,9 +5014,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./deployment-strategies.md">Deployment Strategies</a></li>
-<li><a href="./helm.md">Helm Releases</a></li>
-<li><a href="./cicd.md">CI/CD</a></li>
+<li>Deployment Strategies</li>
+<li>Helm Releases</li>
+<li>CI/CD</li>
 </ul>
 <hr>
 <h2>Resource Tags</h2>
@@ -5050,10 +5048,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cost/cost-allocation.md">Cost Allocation</a></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="../../PAGE_INDEX.md">Tenancy</a> — <code>/tenancy</code></li>
+<li>Cost Allocation</li>
+<li>Virtual Machines</li>
+<li>Settings</li>
+<li>Tenancy — <code>/tenancy</code></li>
 </ul>
 <hr>
 <h2>Mesh Detail</h2>
@@ -5084,9 +5082,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./network-flow.md">Network Flow</a></li>
-<li><a href="./cilium.md">Cilium CNI</a></li>
-<li><a href="../cluster/network-attachments.md">Network attachments</a></li>
+<li>Network Flow</li>
+<li>Cilium CNI</li>
+<li>Network attachments</li>
 </ul>
 <hr>
 <h2>Status Page</h2>
@@ -5118,10 +5116,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="../../PAGE_INDEX.md">Incidents</a> — <code>/incidents</code></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../cost/sla.md">SLA Dashboard</a></li>
+<li>System Health</li>
+<li>Incidents — <code>/incidents</code></li>
+<li>Virtual Machines</li>
+<li>SLA Dashboard</li>
 </ul>
 <hr>
 <h2>Terminal</h2>
@@ -5152,10 +5150,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="./api-docs.md">API Docs</a></li>
-<li><a href="./debug.md">Debug</a></li>
-<li><a href="../../PAGE_INDEX.md">Pods</a> — <code>/pods</code></li>
+<li>Virtual Machines</li>
+<li>API Docs</li>
+<li>Debug</li>
+<li>Pods — <code>/pods</code></li>
 </ul>
 <hr>
 <h2>Topology Mgr</h2>
@@ -5187,10 +5185,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./topology.md">Topology</a></li>
-<li><a href="./placement.md">Placement</a></li>
-<li><a href="../cluster/nodes.md">Nodes</a></li>
-<li><a href="./dependencies.md">Dependencies</a></li>
+<li>Topology</li>
+<li>Placement</li>
+<li>Nodes</li>
+<li>Dependencies</li>
 </ul>
 <hr>
 <h2>Topology</h2>
@@ -5221,9 +5219,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../../PAGE_INDEX.md">Dependencies</a> — <code>/dependencies</code></li>
-<li><a href="../../PAGE_INDEX.md">Network Flow</a> — <code>/network-flow</code></li>
-<li><a href="../more/packetwolf.md">PacketWolf</a></li>
+<li>Dependencies — <code>/dependencies</code></li>
+<li>Network Flow — <code>/network-flow</code></li>
+<li>PacketWolf</li>
 </ul>
 <hr>
 <h2>Webhook Tester</h2>
@@ -5255,10 +5253,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/alerting.md">Alerting (Channels tab)</a></li>
-<li><a href="./api-playground.md">API Playground</a></li>
-<li><a href="./status-page.md">Status Page</a></li>
-<li><a href="../../PAGE_INDEX.md">Alerting</a> — <code>/alerting</code></li>
+<li>Alerting (Channels tab)</li>
+<li>API Playground</li>
+<li>Status Page</li>
+<li>Alerting — <code>/alerting</code></li>
 </ul>
 <hr>
 <h2>Widgets</h2>
@@ -5290,9 +5288,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/favorites.md">Favorites</a></li>
-<li><a href="../core/home.md">Home</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
+<li>Favorites</li>
+<li>Home</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>Application Center</h2>
@@ -5324,9 +5322,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="./backup-dr.md">Backup &amp; DR</a></li>
-<li><a href="./tasks.md">Task Center</a></li>
+<li>Virtual Machines</li>
+<li>Backup &amp; DR</li>
+<li>Task Center</li>
 </ul>
 <hr>
 <h2>Approvals</h2>
@@ -5358,9 +5356,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../more/auto-remediation.md">Auto-Remediation</a></li>
-<li><a href="./war-room.md">War Room</a></li>
-<li><a href="../../PAGE_INDEX.md">Change Approval</a> — <code>/change-approval</code></li>
+<li>Auto-Remediation</li>
+<li>War Room</li>
+<li>Change Approval — <code>/change-approval</code></li>
 </ul>
 <hr>
 <h2>Auth audit log</h2>
@@ -5392,9 +5390,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./identity-center.md">Identity Center</a></li>
-<li><a href="../security/security.md">Security</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
+<li>Identity Center</li>
+<li>Security</li>
+<li>Settings</li>
 </ul>
 <hr>
 <h2>Backup &amp; DR</h2>
@@ -5426,10 +5424,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="./restore-wizard.md">Restore Wizard</a></li>
-<li><a href="../run/backup-wizard.md">Backup Wizard</a></li>
-<li><a href="../run/snapshots.md">Snapshots</a></li>
+<li>Velero</li>
+<li>Restore Wizard</li>
+<li>Backup Wizard</li>
+<li>Snapshots</li>
 </ul>
 <hr>
 <h2>Console Sessions</h2>
@@ -5460,9 +5458,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../consoles/consolehub.md">ConsoleHub</a></li>
-<li><a href="../consoles/overview.md">Consoles overview</a></li>
-<li><a href="../core/vm-workbench.md">VM workbench</a></li>
+<li>ConsoleHub</li>
+<li>Consoles overview</li>
+<li>VM workbench</li>
 </ul>
 <hr>
 <h2>Developer Center</h2>
@@ -5494,9 +5492,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./plugins.md">Plugins</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="../more/api-playground.md">API Playground</a></li>
+<li>Plugins</li>
+<li>Settings</li>
+<li>API Playground</li>
 </ul>
 <hr>
 <h2>Edge Center</h2>
@@ -5528,9 +5526,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../../PAGE_INDEX.md">Multi-Cluster</a> — <code>/multi-cluster</code></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="./identity-center.md">Identity Center</a></li>
+<li>Multi-Cluster — <code>/multi-cluster</code></li>
+<li>Settings</li>
+<li>Identity Center</li>
 </ul>
 <hr>
 <h2>Forge</h2>
@@ -5562,9 +5560,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../more/ai-center.md">AI Center</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="../cluster/gpu.md">GPU</a></li>
+<li>AI Center</li>
+<li>Settings</li>
+<li>GPU</li>
 </ul>
 <hr>
 <h2>Identity Center</h2>
@@ -5596,9 +5594,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./auth-audit.md">Auth audit log</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="../../PAGE_INDEX.md">Users &amp; RBAC</a> — <code>/users</code></li>
+<li>Auth audit log</li>
+<li>Settings</li>
+<li>Users &amp; RBAC — <code>/users</code></li>
 </ul>
 <hr>
 <h2>Machine Finder</h2>
@@ -5630,9 +5628,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="./vm-groups.md">VM Groups</a></li>
-<li><a href="../more/topology.md">Topology</a></li>
+<li>Virtual Machines</li>
+<li>VM Groups</li>
+<li>Topology</li>
 </ul>
 <hr>
 <h2>Kubernetes Center</h2>
@@ -5664,9 +5662,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../cluster/pods.md">Pods</a></li>
-<li><a href="./tasks.md">Task Center</a></li>
-<li><a href="../more/operators.md">Operators</a></li>
+<li>Pods</li>
+<li>Task Center</li>
+<li>Operators</li>
 </ul>
 <hr>
 <h2>Marketplace</h2>
@@ -5698,10 +5696,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../cluster/templates.md">Templates</a></li>
-<li><a href="./plugins.md">Plugins</a></li>
-<li><a href="../more/ai-center.md">AI Center</a></li>
+<li>Virtual Machines</li>
+<li>Templates</li>
+<li>Plugins</li>
+<li>AI Center</li>
 </ul>
 <hr>
 <h2>Migration Command Center</h2>
@@ -5733,9 +5731,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../more/ai-center.md">AI Center</a></li>
+<li>Live Migrations</li>
+<li>Virtual Machines</li>
+<li>AI Center</li>
 </ul>
 <hr>
 <h2>Cluster onboarding</h2>
@@ -5767,9 +5765,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../settings/settings.md">Settings</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
+<li>Virtual Machines</li>
+<li>Settings</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>Patch Center</h2>
@@ -5801,9 +5799,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./vm-groups.md">VM Groups</a></li>
-<li><a href="../run/snapshots.md">Snapshots</a></li>
-<li><a href="../security/security.md">Security</a></li>
+<li>VM Groups</li>
+<li>Snapshots</li>
+<li>Security</li>
 </ul>
 <hr>
 <h2>Plugins</h2>
@@ -5835,9 +5833,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./developer-center.md">Developer Center</a></li>
-<li><a href="./marketplace.md">Marketplace</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
+<li>Developer Center</li>
+<li>Marketplace</li>
+<li>Velero</li>
 </ul>
 <hr>
 <h2>Reports</h2>
@@ -5869,10 +5867,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="./backup-dr.md">Backup &amp; DR</a></li>
-<li><a href="../cost/cost-intelligence.md">Cost Intelligence</a></li>
+<li>System Health</li>
+<li>Velero</li>
+<li>Backup &amp; DR</li>
+<li>Cost Intelligence</li>
 </ul>
 <hr>
 <h2>Restore Wizard</h2>
@@ -5904,9 +5902,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./backup-dr.md">Backup &amp; DR</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="../run/backup-wizard.md">Backup Wizard</a></li>
+<li>Backup &amp; DR</li>
+<li>Velero</li>
+<li>Backup Wizard</li>
 </ul>
 <hr>
 <h2>Support</h2>
@@ -5938,9 +5936,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/system-health.md">System Health</a></li>
-<li><a href="../more/debug.md">Debug Tools</a></li>
-<li><a href="./developer-center.md">Developer Center</a></li>
+<li>System Health</li>
+<li>Debug Tools</li>
+<li>Developer Center</li>
 </ul>
 <hr>
 <h2>Task Center</h2>
@@ -5972,9 +5970,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../run/migrations.md">Live Migrations</a></li>
-<li><a href="./backup-dr.md">Backup &amp; DR</a></li>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
+<li>Live Migrations</li>
+<li>Backup &amp; DR</li>
+<li>Virtual Machines</li>
 </ul>
 <hr>
 <h2>Time Machine</h2>
@@ -6006,9 +6004,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./war-room.md">War Room</a></li>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li><a href="../observe/system-health.md">System Health</a></li>
+<li>War Room</li>
+<li>Incidents</li>
+<li>System Health</li>
 </ul>
 <hr>
 <h2>VM Groups</h2>
@@ -6040,9 +6038,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="./infra-browser.md">Machine Finder</a></li>
-<li><a href="./patch-center.md">Patch Center</a></li>
+<li>Virtual Machines</li>
+<li>Machine Finder</li>
+<li>Patch Center</li>
 </ul>
 <hr>
 <h2>War Room</h2>
@@ -6074,10 +6072,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../observe/incidents.md">Incidents</a></li>
-<li><a href="./approvals.md">Approvals</a></li>
-<li><a href="../more/auto-remediation.md">Auto-Remediation</a></li>
-<li><a href="./time-machine.md">Time Machine</a></li>
+<li>Incidents</li>
+<li>Approvals</li>
+<li>Auto-Remediation</li>
+<li>Time Machine</li>
 </ul>
 <hr>
 <h2>Resource Canvas</h2>
@@ -6108,9 +6106,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../core/vms.md">Virtual Machines</a></li>
-<li><a href="../more/topology.md">Topology</a></li>
-<li><a href="../consoles/overview.md">Consoles overview</a></li>
+<li>Virtual Machines</li>
+<li>Topology</li>
+<li>Consoles overview</li>
 </ul>
 <hr>
 <h2>Settings — Advanced</h2>
@@ -6142,10 +6140,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../more/debug.md">Debug</a></li>
-<li><a href="../more/kernel.md">Kernel Info</a></li>
-<li><a href="../centers/support.md">Support</a></li>
+<li>Settings overview</li>
+<li>Debug</li>
+<li>Kernel Info</li>
+<li>Support</li>
 </ul>
 <hr>
 <h2>Settings — AI providers</h2>
@@ -6177,10 +6175,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../more/ai-center.md">AI Center</a></li>
-<li><a href="../centers/forge.md">Forge</a></li>
-<li><a href="../more/auto-remediation.md">Auto-Remediation</a></li>
+<li>Settings overview</li>
+<li>AI Center</li>
+<li>Forge</li>
+<li>Auto-Remediation</li>
 </ul>
 <hr>
 <h2>Settings — API access</h2>
@@ -6212,11 +6210,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../more/api-docs.md">API Docs</a></li>
-<li><a href="../more/api-playground.md">API Playground</a></li>
-<li><a href="../security/users.md">Users</a></li>
-<li><a href="../centers/developer-center.md">Developer Center</a></li>
+<li>Settings overview</li>
+<li>API Docs</li>
+<li>API Playground</li>
+<li>Users</li>
+<li>Developer Center</li>
 </ul>
 <hr>
 <h2>Settings — Appearance</h2>
@@ -6271,10 +6269,9 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../../using-the-dashboard.md">Using the Dashboard</a></li>
-<li><a href="../../../liquid-glass-design-system.md">Liquid Glass design system</a></li>
-<li><a href="../core/favorites.md">Favorites</a></li>
+<li>Settings overview</li>
+<li>Using the Dashboard</li>
+<li>Favorites</li>
 </ul>
 <hr>
 <h2>Settings — Backup &amp; DR</h2>
@@ -6305,11 +6302,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../run/velero.md">Velero</a></li>
-<li><a href="../run/backup-wizard.md">Backup Wizard</a></li>
-<li><a href="../centers/backup-dr.md">Backup / DR center</a></li>
-<li><a href="../run/snapshots.md">Snapshots</a></li>
+<li>Settings overview</li>
+<li>Velero</li>
+<li>Backup Wizard</li>
+<li>Backup / DR center</li>
+<li>Snapshots</li>
 </ul>
 <hr>
 <h2>Settings — General</h2>
@@ -6340,10 +6337,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="./settings-appearance.md">Settings — Appearance</a></li>
-<li><a href="./settings-advanced.md">Settings — Advanced</a></li>
-<li><a href="../centers/support.md">Support</a></li>
+<li>Settings overview</li>
+<li>Settings — Appearance</li>
+<li>Settings — Advanced</li>
+<li>Support</li>
 </ul>
 <hr>
 <h2>Settings — Network</h2>
@@ -6374,10 +6371,10 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../more/packetwolf.md">PacketWolf VM Guard</a></li>
-<li><a href="../more/network-flow.md">Network Flow</a></li>
-<li><a href="../../admin-basics.md">Admin basics</a></li>
+<li>Settings overview</li>
+<li>PacketWolf VM Guard</li>
+<li>Network Flow</li>
+<li>Admin basics</li>
 </ul>
 <hr>
 <h2>Settings — Security</h2>
@@ -6409,11 +6406,11 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="./settings.md">Settings overview</a></li>
-<li><a href="../security/security.md">Security</a></li>
-<li><a href="../security/users.md">Users</a></li>
-<li><a href="../centers/identity-center.md">Identity Center</a></li>
-<li><a href="../../admin-basics.md">Admin basics</a></li>
+<li>Settings overview</li>
+<li>Security</li>
+<li>Users</li>
+<li>Identity Center</li>
+<li>Admin basics</li>
 </ul>
 <hr>
 <h2>Settings</h2>
@@ -6495,14 +6492,14 @@ NodePort. Guest-agent absence is common on Tiny11; use VNC to confirm desktop vs
 <p>Use <code>https://&lt;host&gt;:30050/</code> (NodePort) or your ingress URL — never publish lab IPs. HTTPS is required for in-browser VNC. Browse lists are safe; power actions live on workbenches.</p>
 <h3>Related pages</h3>
 <ul>
-<li><a href="../../using-the-dashboard.md">Using the Dashboard</a></li>
-<li><a href="../../PAGE_INDEX.md">API Docs</a> — <code>/api-docs</code></li>
-<li><a href="../../PAGE_INDEX.md">Identity Center</a> — <code>/identity-center</code></li>
+<li>Using the Dashboard</li>
+<li>API Docs — <code>/api-docs</code></li>
+<li>Identity Center — <code>/identity-center</code></li>
 </ul>
 <hr>
 <h2>Zeus OS — Complete page index</h2>
 <p>Every navigable dashboard page from <code>ui/src/navigation/navConfig.ts</code>.
-Deep how-to guides exist for primary journeys under <a href="pages/README.md"><code>pages/</code></a>;
+Deep how-to guides exist for primary journeys under <code>pages/</code>;
 this index covers the <strong>full catalog</strong> (including labs/integrate-tier screens).</p>
 <p><em>Generated: 2026-10-21 · 135 pages</em></p>
 <p>Regenerate: <code>node scripts/customer-docs/generate-page-index.mjs</code></p>
@@ -6520,79 +6517,79 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>System Health</td>
 <td><code>/system-health</code></td>
 <td>Platform component health dashboard.</td>
-<td><a href="pages/observe/system-health.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Host Info</td>
 <td><code>/host</code></td>
 <td>Host / control host information.</td>
-<td><a href="pages/observe/host.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Monitoring Targets</td>
 <td><code>/monitoring</code></td>
 <td>Prometheus/monitoring scrape targets.</td>
-<td><a href="pages/observe/monitoring.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>VM Monitor</td>
 <td><code>/vm-monitor</code></td>
 <td>Per-VM health scoring and repair entry.</td>
-<td><a href="pages/observe/vm-monitor.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Capacity</td>
 <td><code>/capacity</code></td>
 <td>Cluster capacity planning views.</td>
-<td><a href="pages/observe/capacity.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Resource Heatmap</td>
 <td><code>/heatmap</code></td>
 <td>Resource utilization heatmap.</td>
-<td><a href="pages/observe/heatmap.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Events</td>
 <td><code>/events</code></td>
 <td>Kubernetes and platform events stream.</td>
-<td><a href="pages/observe/events.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>APM</td>
 <td><code>/apm</code></td>
 <td>Application performance monitoring dashboard.</td>
-<td><a href="pages/observe/apm.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Custom Metrics</td>
 <td><code>/custom-metrics</code></td>
 <td>Custom metrics browser.</td>
-<td><a href="pages/observe/custom-metrics.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Alerting</td>
 <td><code>/alerting</code></td>
 <td>Alert rules and firing alerts.</td>
-<td><a href="pages/observe/alerting.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Logs Explorer</td>
 <td><code>/logs-explorer</code></td>
 <td>Log search and exploration.</td>
-<td><a href="pages/observe/logs-explorer.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>SLO Manager</td>
 <td><code>/slo-manager</code></td>
 <td>SLO definitions and burn-rate views.</td>
-<td><a href="pages/observe/slo-manager.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Incident chat</td>
 <td><code>/incident-chat</code></td>
 <td>Collaborative incident chat (labs).</td>
-<td><a href="pages/observe/incident-chat.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Ask Zyra</td>
@@ -6604,85 +6601,85 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>AI Center</td>
 <td><code>/ai-center</code></td>
 <td>Operator page <strong>AI Center</strong> at <code>/ai-center</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/more/ai-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Forge (AI)</td>
 <td><code>/forge</code></td>
 <td>Operator page <strong>Forge (AI)</strong> at <code>/forge</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/forge.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>GPU Devices</td>
 <td><code>/gpu</code></td>
 <td>GPU device inventory for accelerated VMs.</td>
-<td><a href="pages/cluster/gpu.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Anomaly Detector</td>
 <td><code>/anomaly-detector</code></td>
 <td>Metric and behavior anomaly detection.</td>
-<td><a href="pages/more/anomaly-detector.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Auto-Remediation</td>
 <td><code>/auto-remediation</code></td>
 <td>Day-2 auto-remediation playbooks.</td>
-<td><a href="pages/more/auto-remediation.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>NLP Command</td>
 <td><code>/nlp-command</code></td>
 <td>Natural-language command bar (labs).</td>
-<td><a href="pages/more/nlp-command.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Costs</td>
 <td><code>/costs</code></td>
 <td>Cost overview dashboard.</td>
-<td><a href="pages/cost/costs.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Cost Intelligence</td>
 <td><code>/cost-intelligence</code></td>
 <td>Per-VM / namespace spend and trends.</td>
-<td><a href="pages/cost/cost-intelligence.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Cost Allocation</td>
 <td><code>/cost-allocation</code></td>
 <td>Cost allocation by team or label.</td>
-<td><a href="pages/cost/cost-allocation.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Cost Estimator</td>
 <td><code>/cost-estimator</code></td>
 <td>What-if cost estimator (labs).</td>
-<td><a href="pages/cost/cost-estimator.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Budget Alerts</td>
 <td><code>/budget-alerts</code></td>
 <td>Budget thresholds and alerts.</td>
-<td><a href="pages/cost/budget-alerts.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Forecasting</td>
 <td><code>/forecasting</code></td>
 <td>Capacity and demand forecasting.</td>
-<td><a href="pages/observe/forecasting.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>SLA Dashboard</td>
 <td><code>/sla</code></td>
 <td>SLA dashboard and breach tracking.</td>
-<td><a href="pages/cost/sla.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Optimization</td>
 <td><code>/optimization</code></td>
 <td>Optimization center recommendations.</td>
-<td><a href="pages/more/optimization.md">Open</a></td>
+<td>Open</td>
 </tr>
 </tbody></table>
 <h3>Security</h3>
@@ -6699,7 +6696,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Security</td>
 <td><code>/security</code></td>
 <td>Security posture overview.</td>
-<td><a href="pages/security/security.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Security operations</td>
@@ -6711,7 +6708,7 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Compliance</td>
 <td><code>/compliance</code></td>
 <td>Compliance checks and evidence.</td>
-<td><a href="pages/security/compliance.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Compliance frameworks</td>
@@ -6723,37 +6720,37 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Certificates</td>
 <td><code>/certificates</code></td>
 <td>Certificate inventory and expiry.</td>
-<td><a href="pages/security/certificates.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Change Approval</td>
 <td><code>/change-approval</code></td>
 <td>Gated change approval queue.</td>
-<td><a href="pages/security/change-approval.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>OPA Gatekeeper</td>
 <td><code>/opa</code></td>
 <td>OPA/Gatekeeper constraint overview.</td>
-<td><a href="pages/security/opa.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Admission Control</td>
 <td><code>/admission-control</code></td>
 <td>Admission policy controls.</td>
-<td><a href="pages/security/admission-control.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Image Scanning</td>
 <td><code>/image-scanning</code></td>
 <td>Vulnerability image scan results.</td>
-<td><a href="pages/security/image-scanning.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>External Secrets</td>
 <td><code>/external-secrets</code></td>
 <td>External Secrets Operator resources.</td>
-<td><a href="pages/security/external-secrets.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Policies</td>
@@ -6765,61 +6762,61 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>CI/CD</td>
 <td><code>/cicd</code></td>
 <td>CI/CD pipeline views (integrate).</td>
-<td><a href="pages/more/cicd.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>GitOps</td>
 <td><code>/gitops</code></td>
 <td>GitOps sync status (integrate).</td>
-<td><a href="pages/more/gitops.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>ArgoCD</td>
 <td><code>/argocd</code></td>
 <td>Argo CD application overview (integrate).</td>
-<td><a href="pages/more/argocd.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Kustomize</td>
 <td><code>/kustomize</code></td>
 <td>Kustomize overlays dashboard (integrate).</td>
-<td><a href="pages/more/kustomize.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>IaC</td>
 <td><code>/iac</code></td>
 <td>Infrastructure-as-code integrations.</td>
-<td><a href="pages/more/iac.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Helm Releases</td>
 <td><code>/helm</code></td>
 <td>Helm release inventory.</td>
-<td><a href="pages/more/helm.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Progressive Delivery</td>
 <td><code>/progressive-delivery</code></td>
 <td>Canary/blue-green progressive delivery.</td>
-<td><a href="pages/more/progressive-delivery.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Deployment Strategies</td>
 <td><code>/deployment-strategies</code></td>
 <td>Deployment strategy catalog.</td>
-<td><a href="pages/more/deployment-strategies.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Catalog</td>
 <td><code>/catalog</code></td>
 <td>Service / VM catalog browser.</td>
-<td><a href="pages/more/catalog.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Marketplace</td>
 <td><code>/marketplace</code></td>
 <td>Operator page <strong>Marketplace</strong> at <code>/marketplace</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/marketplace.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Automation</td>
@@ -6831,97 +6828,97 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Workflows</td>
 <td><code>/workflows</code></td>
 <td>Automation workflow manager.</td>
-<td><a href="pages/run/workflows.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Chaos Engineering</td>
 <td><code>/chaos-engineering</code></td>
 <td>Chaos experiments and safety rails.</td>
-<td><a href="pages/more/chaos-engineering.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Performance Testing</td>
 <td><code>/perf-testing</code></td>
 <td>Performance testing campaigns.</td>
-<td><a href="pages/more/perf-testing.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Database Ops</td>
 <td><code>/database-ops</code></td>
 <td>Database operations helpers.</td>
-<td><a href="pages/more/database-ops.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Developer Center</td>
 <td><code>/developer-center</code></td>
 <td>Operator page <strong>Developer Center</strong> at <code>/developer-center</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/developer-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>API Docs</td>
 <td><code>/api-docs</code></td>
 <td>OpenAPI / API documentation for /api/v1.</td>
-<td><a href="pages/more/api-docs.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>API Playground</td>
 <td><code>/api-playground</code></td>
 <td>Interactive REST API playground.</td>
-<td><a href="pages/more/api-playground.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Webhook Tester</td>
 <td><code>/webhook-tester</code></td>
 <td>Test outbound webhooks.</td>
-<td><a href="pages/more/webhook-tester.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Terminal</td>
 <td><code>/terminal</code></td>
 <td>In-browser cluster/pod terminal over WebSocket.</td>
-<td><a href="pages/more/terminal.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Plugins</td>
 <td><code>/plugins</code></td>
 <td>Operator page <strong>Plugins</strong> at <code>/plugins</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/plugins.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Resource Canvas</td>
 <td><code>/workspace</code></td>
 <td>Operator page <strong>Resource Canvas</strong> at <code>/workspace</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/workspace.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Widgets</td>
 <td><code>/widgets</code></td>
 <td>Customizable dashboard widgets.</td>
-<td><a href="pages/more/widgets.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Debug</td>
 <td><code>/debug</code></td>
 <td>Debug tools for support cases.</td>
-<td><a href="pages/more/debug.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Kernel Info</td>
 <td><code>/kernel</code></td>
 <td>Kernel / node kernel information.</td>
-<td><a href="pages/more/kernel.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Settings</td>
 <td><code>/settings</code></td>
 <td>Configure appearance, security, backup/DR, AI providers, and API access.</td>
-<td><a href="pages/settings/settings.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Identity Center</td>
 <td><code>/identity-center</code></td>
 <td>Operator page <strong>Identity Center</strong> at <code>/identity-center</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/identity-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Users</td>
@@ -6939,19 +6936,19 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Tenancy</td>
 <td><code>/tenancy</code></td>
 <td>Multi-tenant namespace scoping.</td>
-<td><a href="pages/security/tenancy.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Multi-Cluster</td>
 <td><code>/multi-cluster</code></td>
 <td>Multi-cluster fleet registration.</td>
-<td><a href="pages/more/multi-cluster.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Edge Center</td>
 <td><code>/edge-center</code></td>
 <td>Operator page <strong>Edge Center</strong> at <code>/edge-center</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/edge-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Provider Portal</td>
@@ -6963,13 +6960,13 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Status Page</td>
 <td><code>/status-page</code></td>
 <td>Public/internal status page builder.</td>
-<td><a href="pages/more/status-page.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Support</td>
 <td><code>/support</code></td>
 <td>Operator page <strong>Support</strong> at <code>/support</code> — open from the sidebar or command palette.</td>
-<td><a href="pages/centers/support.md">Open</a></td>
+<td>Open</td>
 </tr>
 </tbody></table>
 <h3>Workbench, wizards &amp; centers (routed, not always in nav)</h3>
@@ -6986,43 +6983,43 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>VM workbench</td>
 <td><code>/vms/:namespace/:name</code></td>
 <td>Power, console, hardware, guest ops for one VM</td>
-<td><a href="pages/core/vm-workbench.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Create machine</td>
 <td><code>/vms/new</code></td>
 <td>Create VM wizard alias</td>
-<td><a href="pages/core/vm-setup.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Consoles overview</td>
 <td><code>(from workbench)</code></td>
 <td>VNC, serial, RDP/SSH</td>
-<td><a href="pages/consoles/overview.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>ConsoleHub</td>
 <td><code>/consolehub</code></td>
 <td>Multi-console launcher and session manager</td>
-<td><a href="pages/consoles/consolehub.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Console Sessions</td>
 <td><code>/console-sessions</code></td>
 <td>Session list (opens ConsoleHub sessions tab)</td>
-<td><a href="pages/centers/console-sessions.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Restore Wizard</td>
 <td><code>/restore-wizard</code></td>
 <td>Guided restore from snapshot/backup</td>
-<td><a href="pages/centers/restore-wizard.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Onboarding</td>
 <td><code>/onboarding</code></td>
 <td>First-run wizard</td>
-<td><a href="pages/centers/onboarding.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Atlas</td>
@@ -7034,85 +7031,85 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>Applications</td>
 <td><code>/applications</code></td>
 <td>Application-centric workload view</td>
-<td><a href="pages/centers/applications.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Kubernetes</td>
 <td><code>/kubernetes</code></td>
 <td>Cluster pulse center (edition-gated)</td>
-<td><a href="pages/centers/kubernetes.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>VM Groups</td>
 <td><code>/vm-groups</code></td>
 <td>Logical VM cohorts and bulk operations</td>
-<td><a href="pages/centers/vm-groups.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>AI Center</td>
 <td><code>/ai-center</code></td>
 <td>AI SRE / advisors</td>
-<td><a href="pages/more/ai-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Identity Center</td>
 <td><code>/identity-center</code></td>
 <td>SSO, MFA, access reviews</td>
-<td><a href="pages/centers/identity-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Developer Center</td>
 <td><code>/developer-center</code></td>
 <td>API, CLI, Terraform, webhooks</td>
-<td><a href="pages/centers/developer-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Backup / DR</td>
 <td><code>/backup-dr</code></td>
 <td>Backup and DR center</td>
-<td><a href="pages/centers/backup-dr.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Migration Factory</td>
 <td><code>/migration-factory</code></td>
 <td>Batch migration campaigns (links out to Transiva/h2kvm)</td>
-<td><a href="pages/centers/migration-factory.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Edge Center</td>
 <td><code>/edge-center</code></td>
 <td>Edge fleet overview</td>
-<td><a href="pages/centers/edge-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Patch Center</td>
 <td><code>/patch-center</code></td>
 <td>Guest patch status and campaigns</td>
-<td><a href="pages/centers/patch-center.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Marketplace</td>
 <td><code>/marketplace</code></td>
 <td>Deployable content marketplace</td>
-<td><a href="pages/centers/marketplace.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Plugins</td>
 <td><code>/plugins</code></td>
 <td>Plugin catalog (preview)</td>
-<td><a href="pages/centers/plugins.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Forge</td>
 <td><code>/forge</code></td>
 <td>AI infrastructure workspace</td>
-<td><a href="pages/centers/forge.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Workspace</td>
 <td><code>/workspace</code></td>
 <td>Infinite canvas multi-console workspace</td>
-<td><a href="pages/centers/workspace.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Machine Firewall</td>
@@ -7124,43 +7121,43 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 <td>War Room</td>
 <td><code>/war-room</code></td>
 <td>Collaborative incident response surface</td>
-<td><a href="pages/centers/war-room.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Time Machine</td>
 <td><code>/time-machine</code></td>
 <td>Cluster DVR / point-in-time flight recorder</td>
-<td><a href="pages/centers/time-machine.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Approvals</td>
 <td><code>/approvals</code></td>
 <td>Pending action approval queue</td>
-<td><a href="pages/centers/approvals.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Reports</td>
 <td><code>/reports</code></td>
 <td>Reports and exports center</td>
-<td><a href="pages/centers/reports.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Task Center</td>
 <td><code>/tasks</code></td>
 <td>Long-running task tracking</td>
-<td><a href="pages/centers/tasks.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Support</td>
 <td><code>/support</code></td>
 <td>Support bundle and help</td>
-<td><a href="pages/centers/support.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Auth Audit</td>
 <td><code>/auth-audit</code></td>
 <td>Authentication audit trail</td>
-<td><a href="pages/centers/auth-audit.md">Open</a></td>
+<td>Open</td>
 </tr>
 <tr>
 <td>Security Operations</td>
@@ -7171,9 +7168,9 @@ this index covers the <strong>full catalog</strong> (including labs/integrate-ti
 </tbody></table>
 <h3>Related</h3>
 <ul>
-<li><a href="README.md">Customer docs home</a></li>
-<li><a href="pages/README.md">Page-by-page guides</a></li>
-<li><a href="../zeus-os-customer-feature-guide.md">Feature Guide</a></li>
+<li>Customer docs home</li>
+<li>Page-by-page guides</li>
+<li>Features</li>
 </ul>
 
 </main>

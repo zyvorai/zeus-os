@@ -43,7 +43,7 @@
         <h1>Zeus <span>OS</span></h1>
         <div class="sub">Customer Documentation Overview</div>
         <div class="tagline">Visual day-2 control plane for KubeVirt and Kubernetes</div>
-        <div class="badge">2026-10-21</div>
+        <div class="badge">2026-12-04</div>
         <div class="foot">zyvor.dev · Confidential — for licensed customers</div>
       </section>
 <main>
@@ -56,43 +56,43 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Install and log in</td>
-<td><a href="getting-started.md">Getting Started</a></td>
+<td>Prerequisites, install, upgrade, uninstall</td>
+<td>Install guide</td>
+</tr>
+<tr>
+<td>Log in and take the first steps</td>
+<td>Getting Started</td>
 </tr>
 <tr>
 <td>Learn the shell (nav, search, workspaces)</td>
-<td><a href="using-the-dashboard.md">Using the Dashboard</a></td>
+<td>Using the Dashboard</td>
 </tr>
 <tr>
 <td>Follow a page, step by step</td>
-<td><a href="pages/README.md">Page-by-page guides</a></td>
+<td>Page-by-page guides</td>
 </tr>
 <tr>
 <td>Multi-page jobs (create, migrate, contain…)</td>
-<td><a href="workflows.md">Common workflows</a></td>
+<td>Common workflows</td>
 </tr>
 <tr>
 <td>Look up any screen by route</td>
-<td><a href="PAGE_INDEX.md">Complete page index</a></td>
+<td>Complete page index</td>
 </tr>
 <tr>
 <td>Deploy, auth, TLS, ports</td>
-<td><a href="admin-basics.md">Admin basics</a></td>
+<td>Admin basics</td>
 </tr>
 <tr>
 <td>Browse capabilities by theme</td>
-<td><a href="../zeus-os-customer-feature-guide.md">Feature Guide</a></td>
+<td>Features</td>
 </tr>
 <tr>
-<td>Fix a symptom</td>
-<td><a href="../handbook/troubleshooting.md">Troubleshooting</a> · <a href="../handbook/faq.md">FAQ</a></td>
+<td>Report a problem</td>
+<td><a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>; security issues: <a href="mailto:security@zyvor.dev">security@zyvor.dev</a></td>
 </tr>
 </tbody></table>
 <h2>Printable PDFs</h2>
-<p>Build branded PDFs from this Markdown (requires Chrome/Chromium + <code>ui</code> deps):</p>
-<pre><code class="language-bash">node scripts/customer-docs/build-customer-pdfs.mjs
-</code></pre>
-<p>Output lands in <a href="pdf/"><code>pdf/</code></a>:</p>
 <table>
 <thead>
 <tr>
@@ -110,32 +110,29 @@
 </tr>
 <tr>
 <td><code>Zeus-OS-Page-by-Page.pdf</code></td>
-<td>Complete manual — every dashboard page (~190 pages)</td>
+<td>Every dashboard page</td>
 </tr>
 <tr>
 <td><code>Zeus-OS-Admin-Basics.pdf</code></td>
 <td>Deploy, auth, TLS, ports</td>
 </tr>
 </tbody></table>
-<p>The build regenerates both indexes first and validates that every guide exists.
-Check links independently with <code>node scripts/customer-docs/check-links.mjs</code>.</p>
-<p>Also available: the feature-domain <strong><a href="../zeus-os-customer-feature-guide.pdf">Customer Feature Guide PDF</a></strong> (<code>node scripts/build-feature-guide.mjs</code>).</p>
 <h2>Product at a glance</h2>
 <pre><code class="language-text">  Web dashboard  →  see inventory, operate VMs, consoles, cost, security
   TUI (zeus-os)  →  k9s-style terminal for the same cluster
   CLI            →  script power / snapshot / guest actions
   REST + WS API  →  /api/v1 (OpenAPI in Developer Center)
 </code></pre>
+<p>The terminal UI and CLI are not published as downloads yet; see the install guide.</p>
 <p>Zeus OS operates what is already running on Kubernetes + KubeVirt. VMware import / conversion lives in sibling products (<strong>Transiva</strong>, <strong>h2kvm</strong>); Zeus links out to those engines from Migrations / Migration Factory.</p>
 <h2>How this manual is organized</h2>
 <ol>
-<li><strong>Getting started</strong> — URL, login, first five workflows.</li>
+<li><strong>Install</strong> and <strong>Getting started</strong> — prerequisites, URL, login, first five workflows.</li>
 <li><strong>Using the dashboard</strong> — sidebar, command palette, browse vs workbench.</li>
 <li><strong>Page-by-page</strong> — a guide for <strong>every</strong> dashboard screen (purpose, when to use it, steps, related pages). All 132 sidebar routes plus workbench pages, wizards, product centers, and Settings categories are covered.</li>
 <li><strong>Page index</strong> — every route with a one-line purpose and a link to its guide.</li>
 <li><strong>Admin basics</strong> — what platform admins configure before operators use the UI.</li>
 </ol>
-<p>Deep engineering docs live under <a href="../dev/"><code>../dev/</code></a> and are out of scope for customers.</p>
 <h2>Support surfaces (quick map)</h2>
 <table>
 <thead>
@@ -186,7 +183,7 @@ Check links independently with <code>node scripts/customer-docs/check-links.mjs<
 </tr>
 </tbody></table>
 <hr>
-<p><em>ZyvorAI Labs · <a href="https://zyvor.dev">zyvor.dev</a> · Zeus OS (repo <code>zeus-os</code>)</em></p>
+<p><em>ZyvorAI Labs · <a href="https://zyvor.dev">zyvor.dev</a> · Zeus OS</em></p>
 
 </main>
 </body>

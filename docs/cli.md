@@ -2,9 +2,7 @@
 
 Headless command-line tool built on the same Rust library as the TUI and web server.
 
-```bash
-cargo build --release -p zeus-os-cli      # binary: zeus-os-cli
-```
+**Availability:** `zeus-os-cli` is not published as a download yet. The public image and the 0.3.0 binary bundle contain only the web server. Ask [sales@zyvor.dev](mailto:sales@zyvor.dev). This page is the command reference.
 
 There are two kinds of commands.
 
