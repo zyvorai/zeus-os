@@ -4,36 +4,24 @@
 
 | You want to… | Open |
 |--------------|------|
-| Install and log in | [Getting Started](getting-started.md) |
+| Prerequisites, install, upgrade, uninstall | [Install guide](install.md) |
+| Log in and take the first steps | [Getting Started](getting-started.md) |
 | Learn the shell (nav, search, workspaces) | [Using the Dashboard](using-the-dashboard.md) |
 | Follow a page, step by step | [Page-by-page guides](pages/README.md) |
 | Multi-page jobs (create, migrate, contain…) | [Common workflows](workflows.md) |
 | Look up any screen by route | [Complete page index](PAGE_INDEX.md) |
 | Deploy, auth, TLS, ports | [Admin basics](admin-basics.md) |
-| Browse capabilities by theme | [Feature Guide](../zeus-os-customer-feature-guide.md) |
-| Fix a symptom | [Troubleshooting](../handbook/troubleshooting.md) · [FAQ](../handbook/faq.md) |
+| Browse capabilities by theme | [Features](../FEATURES.md) |
+| Report a problem | [sales@zyvor.dev](mailto:sales@zyvor.dev); security issues: security@zyvor.dev |
 
 ## Printable PDFs
 
-Build branded PDFs from this Markdown (requires Chrome/Chromium + `ui` deps):
-
-```bash
-node scripts/customer-docs/build-customer-pdfs.mjs
-```
-
-Output lands in [`pdf/`](pdf/):
-
 | PDF | Contents |
 |-----|----------|
-| `Zeus-OS-Customer-README.pdf` | This overview |
-| `Zeus-OS-Getting-Started.pdf` | Access, login, dashboard basics, common workflows |
-| `Zeus-OS-Page-by-Page.pdf` | Complete manual — every dashboard page (~190 pages) |
-| `Zeus-OS-Admin-Basics.pdf` | Deploy, auth, TLS, ports |
-
-The build regenerates both indexes first and validates that every guide exists.
-Check links independently with `node scripts/customer-docs/check-links.mjs`.
-
-Also available: the feature-domain **[Customer Feature Guide PDF](../zeus-os-customer-feature-guide.pdf)** (`node scripts/build-feature-guide.mjs`).
+| [`Zeus-OS-Customer-README.pdf`](pdf/Zeus-OS-Customer-README.pdf) | This overview |
+| [`Zeus-OS-Getting-Started.pdf`](pdf/Zeus-OS-Getting-Started.pdf) | Access, login, dashboard basics, common workflows |
+| [`Zeus-OS-Page-by-Page.pdf`](pdf/Zeus-OS-Page-by-Page.pdf) | Every dashboard page |
+| [`Zeus-OS-Admin-Basics.pdf`](pdf/Zeus-OS-Admin-Basics.pdf) | Deploy, auth, TLS, ports |
 
 ## Product at a glance
 
@@ -44,17 +32,17 @@ Also available: the feature-domain **[Customer Feature Guide PDF](../zeus-os-cus
   REST + WS API  →  /api/v1 (OpenAPI in Developer Center)
 ```
 
+The terminal UI and CLI are not published as downloads yet; see the [install guide](install.md#what-you-can-download-today).
+
 Zeus OS operates what is already running on Kubernetes + KubeVirt. VMware import / conversion lives in sibling products (**Transiva**, **h2kvm**); Zeus links out to those engines from Migrations / Migration Factory.
 
 ## How this manual is organized
 
-1. **Getting started** — URL, login, first five workflows.
+1. **Install** and **Getting started** — prerequisites, URL, login, first five workflows.
 2. **Using the dashboard** — sidebar, command palette, browse vs workbench.
 3. **Page-by-page** — a guide for **every** dashboard screen (purpose, when to use it, steps, related pages). All 132 sidebar routes plus workbench pages, wizards, product centers, and Settings categories are covered.
 4. **Page index** — every route with a one-line purpose and a link to its guide.
 5. **Admin basics** — what platform admins configure before operators use the UI.
-
-Deep engineering docs live under [`../dev/`](../dev/) and are out of scope for customers.
 
 ## Support surfaces (quick map)
 
@@ -73,4 +61,4 @@ Deep engineering docs live under [`../dev/`](../dev/) and are out of scope for c
 
 ---
 
-*ZyvorAI Labs · [zyvor.dev](https://zyvor.dev) · Zeus OS (repo `zeus-os`)*
+*ZyvorAI Labs · [zyvor.dev](https://zyvor.dev) · Zeus OS*

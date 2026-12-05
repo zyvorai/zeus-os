@@ -11,6 +11,8 @@ Each guide follows the same shape:
 Every dashboard route, including screens without a deep guide, is listed in the
 [complete page index](../PAGE_INDEX.md).
 
+<a id="core"></a>
+
 ## Core — VMs and daily operations
 
 | Page | What it covers |
@@ -222,4 +224,4 @@ Every dashboard route, including screens without a deep guide, is listed in the
 
 157 guides. Regenerate this index with `node scripts/customer-docs/generate-guide-index.mjs`.
 
-Capability-oriented reference (not page-oriented): [Feature Guide](../../zeus-os-customer-feature-guide.md).
+Capability-oriented reference (not page-oriented): [Features](../../FEATURES.md).

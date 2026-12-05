@@ -2,7 +2,7 @@
 
 Platform-facing configuration for Zeus OS. Operators using the UI day-to-day can skip this unless asked to verify URL, TLS, or auth.
 
-For the full env-var and production checklist, see [Handbook — Administration & Configuration](../handbook/admin-configuration.md).
+For prerequisites, upgrade and uninstall, see the [install guide](install.md).
 
 ## Ports customers care about
 
@@ -16,34 +16,9 @@ For the full env-var and production checklist, see [Handbook — Administration 
 
 Zeus itself listens on **5050** (plus optional console proxy). Give customers the **ingress or NodePort URL**, not internal ClusterIP addresses.
 
-## Fastest production-style deploy
+## Deploy
 
-```bash
-# On a machine with kubeconfig + KubeVirt already installed
-./scripts/deploy-remote.sh <HOST> <SSH_USER> --k3s
-# → https://<HOST>:30050
-```
-
-Air-gapped: [AIR_GAPPED_INSTALL.md](../AIR_GAPPED_INSTALL.md). Helm profiles: [HELM_VALUES_PROFILES.md](../HELM_VALUES_PROFILES.md).
-
-### From a binary bundle (no git clone, no build tools)
-
-If you received a `zeus-os-<version>-linux-amd64.tar.gz` bundle (built via
-`scripts/package-binary-remote.sh`), it ships the Helm chart plus a script that builds a
-runtime image from the bundle's own binaries — no source tree, no cargo/npm:
-
-```bash
-tar xzf zeus-os-*-linux-amd64.tar.gz && cd zeus-os-*-linux-amd64
-./install-cluster.sh                                          # KubeVirt/CDI/Cilium prereqs
-./install-to-kubernetes.sh --registry <your-registry>/zeus-os --push
-./apply-cluster-network.sh
-```
-
-`install-to-kubernetes.sh --help` shows namespace/release/dry-run options, and a local
-single-node cluster (kind/k3s/minikube) sharing the build daemon's image store can skip
-`--push` entirely. Note: an image built this way lacks the `helm` CLI the full-source
-`web/Dockerfile` bundles — the in-app /helm repo/install UI won't work; use `web/Dockerfile`
-instead if you need it. Browser-VNC assets and GuestKit agent binaries are included.
+Install with the Helm chart: [Install, upgrade and uninstall](install.md). Without outbound internet: [Air-gapped install](../AIR_GAPPED_INSTALL.md).
 
 ## Authentication (what to enable)
 
@@ -53,7 +28,7 @@ Resolution order on the server:
 2. `ZEUS_OS_API_KEY` — static bearer for API
 3. `ZEUS_OS_AUTH=local|ldap|saml|oidc` — interactive login
 
-Enterprise detail: [ENTERPRISE_AUTH_TENANCY.md](../ENTERPRISE_AUTH_TENANCY.md).
+Enterprise detail: [Enterprise SSO](enterprise-sso.md).
 
 When `ldap`/`saml`/`oidc` is set, the local admin account stays available as a break-glass
 fallback automatically — the login screen shows an explicit toggle to pick between the directory/
@@ -68,19 +43,15 @@ SSO method and the local admin account, rather than requiring the operator to kn
 ### Local admin password
 
 The built-in local admin account always uses a password you choose at install time. The Helm
-chart refuses to install without one, and the binary bundle generates a random one.
+chart refuses to install without one.
 
-How it is set differs by install path:
-
-| Install path | Behavior |
-|--------------|-------------------|
-| Helm chart | **Refuses to install** unless `config.localAuth.adminPassword` or `config.localAuth.adminPasswordSecretRef` is set (`config.localAuth.allowDefaultPassword=true` exists for throwaway dev clusters only) |
-| Binary bundle (`scripts/package-binary-remote.sh`) | Generates a **random** strong password automatically unless `ZEUS_OS_LOCAL_ADMIN_PASSWORD` is set in the bundle's env file — does **not** fall back to a fixed default |
+The chart **refuses to install** unless `config.localAuth.adminPassword` or `config.localAuth.adminPasswordSecretRef` is set (`config.localAuth.allowDefaultPassword=true` exists for throwaway dev clusters only).
 
 Set your own password at install time (Helm):
 
 ```bash
-helm upgrade --install zeus-os ./chart --set config.localAuth.adminPassword="a-real-password"
+# add to the install command in the install guide:
+#   --set-string config.localAuth.adminPassword="a-real-password"
 # or reference an existing Secret instead of inlining the password:
 # --set config.localAuth.adminPasswordSecretRef.name=zeus-os-local-auth
 ```
@@ -117,7 +88,7 @@ Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant f
 1. Correct HTTPS URL (and the port that is *not* GuestKit/Machina).
 2. Login instructions for your auth mode.
 3. Link to this customer package: `docs/customer/README.md` (or the PDF set).
-4. Optional: Feature Guide PDF for capability overview.
+4. Optional: the [feature list](../FEATURES.md).
 
 ## Health checks
 
@@ -130,5 +101,4 @@ kubectl -n zeus-os get pods,svc   # namespace may differ per chart
 
 - [Getting Started](getting-started.md) — operator path after URL works
 - [Enterprise SSO / OIDC](enterprise-sso.md) — Keycloak and generic OIDC
-- [CUSTOMER_ACCESS_RUNBOOK.md](../CUSTOMER_ACCESS_RUNBOOK.md) — example access notes
-- [Handbook README](../handbook/README.md)
+- [Install, upgrade and uninstall](install.md)

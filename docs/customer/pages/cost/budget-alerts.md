@@ -36,4 +36,3 @@ Use `https://<host>:30050/` (NodePort) or your ingress URL — never publish lab
 - [Cost Intelligence](./cost-intelligence.md)
 - [Alerting (Channels tab)](../observe/alerting.md)
 
-Details: [FINOPS_PRICING.md](../../../features/FINOPS_PRICING.md).

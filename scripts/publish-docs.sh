@@ -13,9 +13,18 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 PUSH=0; [ "${1:-}" = "--push" ] && PUSH=1
-git fetch -q origin main gh-pages
+git fetch -q origin main
+# The first publish of a repository has no gh-pages branch yet; it is created as an orphan below.
+FIRST=0
+if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then git fetch -q origin gh-pages; else FIRST=1; fi
 SRC=$(git rev-parse --short origin/main)
-WORK=$(mktemp -d); trap 'git worktree remove --force "$WORK/src" "$WORK/pages" 2>/dev/null || true; rm -rf "$WORK"' EXIT
+WORK=$(mktemp -d); INIT="gh-pages-init-$$"
+cleanup() {
+  for w in src pages; do git worktree remove --force "$WORK/$w" 2>/dev/null || true; done
+  git branch -q -D "$INIT" 2>/dev/null || true
+  rm -rf "$WORK"
+}
+trap cleanup EXIT
 
 echo "==> Building docs from origin/main ($SRC)"
 git worktree add -q --detach "$WORK/src" origin/main
@@ -27,8 +36,13 @@ cp -R "$WORK/src/site/." "$WORK/out/"
 touch "$WORK/out/.nojekyll"
 
 echo "==> Comparing with gh-pages"
-git worktree add -q --detach "$WORK/pages" origin/gh-pages
-( cd "$WORK/pages" && git rm -rq . && cp -R "$WORK/out/." . && git add -A )
+if [ "$FIRST" = 0 ]; then
+  git worktree add -q --detach "$WORK/pages" origin/gh-pages
+else
+  git worktree add -q --detach "$WORK/pages" origin/main
+  git -C "$WORK/pages" checkout -q --orphan "$INIT"
+fi
+( cd "$WORK/pages" && git rm -rqf . && cp -R "$WORK/out/." . && git add -A )
 CHANGED=$(git -C "$WORK/pages" diff --cached --name-only | wc -l | tr -d ' ')
 if [ "$CHANGED" = 0 ]; then echo "gh-pages is already up to date."; exit 0; fi
 git -C "$WORK/pages" diff --cached --stat | tail -1
@@ -37,5 +51,8 @@ if [ "$PUSH" = 0 ]; then
   echo "Dry run: $CHANGED files would change. Re-run with --push to publish."; exit 0
 fi
 git -C "$WORK/pages" commit -q -m "site: rebuild from main ($SRC)"
-git -C "$WORK/pages" push -q origin HEAD:gh-pages
+git -C "$WORK/pages" push -q origin HEAD:refs/heads/gh-pages
 echo "Published to gh-pages. Pages deploys in about a minute: https://zyvorai.github.io/zeus-os/"
+if [ "$FIRST" = 1 ]; then
+  echo "New branch: enable it once under Settings > Pages (deploy from branch gh-pages, folder /)."
+fi

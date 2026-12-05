@@ -64,7 +64,7 @@ Lists usually respect the active namespace filter (and tenant scope if multi-ten
 | API access | `/settings/api-access` | Tokens for automation |
 | AI providers | `/settings/ai-providers` | Optional LLM for wizards |
 
-Full admin env vars and production checklist: [Admin basics](admin-basics.md) and [Handbook — Admin](../handbook/admin-configuration.md).
+Admin configuration: [Admin basics](admin-basics.md).
 
 ## Related
 

@@ -8,16 +8,16 @@
 
 **The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure.** A web dashboard, a terminal UI, a CLI and an API, all driven by one engine, so they always agree.
 
-[![Docs](https://img.shields.io/badge/Docs-zyvorai.github.io%2Fzeus--os-0071e3)](https://zyvorai.github.io/zeus-os/)
+[![Docs](https://img.shields.io/badge/Docs-in%20this%20repository-0071e3)](docs/customer/README.md)
 [![Status](https://img.shields.io/badge/status-preview-orange)](#status)
 [![KubeVirt](https://img.shields.io/badge/KubeVirt-native-2997ff)](#why-zeus-os)
-[![Platforms](https://img.shields.io/badge/Linux-amd64%20%C2%B7%20arm64-30d158)](#install)
+[![Platforms](https://img.shields.io/badge/Linux-amd64-30d158)](#install)
 [![Auth](https://img.shields.io/badge/auth-OIDC%20%C2%B7%20SAML%20%C2%B7%20LDAP%20%C2%B7%20SCIM-bf5af2)](docs/customer/enterprise-sso.md)
 [![Helm](https://img.shields.io/badge/Helm-OCI%20chart-0f1689?logo=helm&logoColor=white)](#install-options)
 [![License](https://img.shields.io/badge/license-Zeus%20OS%20EULA-orange)](#license)
 
-[![Website](https://img.shields.io/badge/Website-0071e3?style=for-the-badge)](https://zyvorai.github.io/zeus-os/)
-[![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](https://zyvorai.github.io/zeus-os/docs/)
+[![Documentation](https://img.shields.io/badge/Read_the_docs-1d1d1f?style=for-the-badge)](docs/customer/README.md)
+[![Install](https://img.shields.io/badge/Install-0071e3?style=for-the-badge)](docs/customer/install.md)
 [![Releases](https://img.shields.io/badge/Releases-63e6be?style=for-the-badge)](https://github.com/zyvorai/zeus-os/releases)
 
 [Client overview (PDF)](docs/Zeus-OS-Client-Overview.pdf)
@@ -39,15 +39,15 @@
 |---|---|
 | **Helm chart** (Kubernetes) | `helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 --set-string config.localAuth.adminPassword=YOUR_PASSWORD`. See the [Quickstart](#quickstart). |
 | **Container image** | `ghcr.io/zyvorai/zeus-os-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
-| **Mac app** | A native client for a running Zeus OS server. [Zeus-1.0.0.dmg](https://github.com/zyvorai/zeus-os/releases/download/macos-v1.0.0/Zeus-1.0.0.dmg), signed with a Developer ID and notarized by Apple; requires macOS 27. See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
+| **Mac app** | A native client for a running Zeus OS server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
 
-**Requirements:** a Kubernetes cluster with [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ and `kubectl`. Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
+**Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ and `kubectl` ([full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
 
-> **This repository distributes binaries, container images, the Helm chart and documentation, including the native [Mac app](#mac-app) as a notarized download. It contains no source code.**
+> **This repository distributes binaries, container images, the Helm chart and documentation, and describes the native [Mac app](#mac-app). It contains no source code.**
 > <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: no checksums, signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os/releases). Where a feature is partial, the product and its docs say so.
 
-**Try it:** the [live demo](https://zeus.zyvor.dev): sign in as `viewer` with the password `Zeus-Live-Demo-Viewer-2026!`. It is a shared, read-only copy on a small test cluster with a few tiny VMs; you can look at everything the viewer role may see, but not change anything.
-**Read:** the [full docs](https://zyvorai.github.io/zeus-os/): getting started, admin basics, enterprise SSO and a page-by-page guide.
+**Try it:** the public demo is unavailable at present. For a walkthrough or a trial write to [sales@zyvor.dev](mailto:sales@zyvor.dev).
+**Read:** the [docs](docs/customer/README.md): install, getting started, admin basics, enterprise SSO and a page-by-page guide.
 **Licence:** Zeus OS is distributed under the Zeus OS EULA. No open-source licence is granted ([details](#license)). **Price:** INR 2,20,999 per node per year including 18% GST in India; US$2,230 per node per year excl. tax outside India. **Buy / get a quote:** [zyvor.dev/buy](https://zyvor.dev/buy#zeus-os) · [sales@zyvor.dev](mailto:sales@zyvor.dev).
 
 <p align="center">
@@ -161,6 +161,7 @@ Authentication is on by default; `ZEUS_OS_NO_AUTH=1` is for a local trial only. 
 
 | Next | Read |
 |---|---|
+| Prerequisites, upgrade, uninstall | [Install, upgrade and uninstall](docs/customer/install.md) |
 | First five workflows | [Getting started](docs/customer/getting-started.md) |
 | Daily use | [Using the dashboard](docs/customer/using-the-dashboard.md) |
 | Deploy URL, auth, TLS, ports | [Admin basics](docs/customer/admin-basics.md) |
@@ -169,24 +170,11 @@ Authentication is on by default; `ZEUS_OS_NO_AUTH=1` is for a local trial only. 
 
 ## Install
 
-> The Helm chart above is the supported route today. The v0.3.0 release has a Linux amd64 tarball attached; it comes without checksum, signature or SBOM files. Other layouts below show the planned release format.
-
-```bash
-# Binary (Linux amd64 / arm64)
-curl -LO https://github.com/zyvorai/zeus-os/releases/download/v0.3.0/zeus-os-0.3.0-linux-amd64.tar.gz
-tar xzf zeus-os-0.3.0-linux-amd64.tar.gz
-```
+The Helm chart is the supported route today: see [Install, upgrade and uninstall](docs/customer/install.md). No Linux binary bundle is attached to a release in this repository at present.
 
 ### Verify what you download
 
-Every release is planned to ship with checksums, signatures and an SBOM.
-
-```bash
-sha256sum -c SHA256SUMS
-cosign verify ghcr.io/zyvorai/zeus-os-web:<version> \
-  --certificate-identity-regexp 'https://github.com/.*/zeus-os/.*' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
+Releases are planned to ship with checksums, signatures and an SBOM. None are published yet, so there is nothing to verify the chart or image against beyond the registry digest.
 
 ## Four interfaces
 
@@ -197,13 +185,15 @@ zeus-os-cli vm list         # headless CLI (see docs/cli.md); destructive comman
 curl -H "Authorization: Bearer $TOKEN" https://zeus.example.com/api/v1/vms
 ```
 
-See the [CLI reference](docs/cli.md) and the [API notes](docs/api/README.md). An OpenAPI spec, Python and Go SDKs, a Terraform provider and an Ansible collection are available for the product.
+The published image contains the web dashboard and API (`zeus-os-web`) only. The terminal UI (`zeus-os`) and the CLI (`zeus-os-cli`) are not published as downloads yet; ask [sales@zyvor.dev](mailto:sales@zyvor.dev).
+
+See the [CLI reference](docs/cli.md) and the [API notes](docs/api/README.md). An OpenAPI spec, Python and Go SDKs, a Terraform provider and an Ansible collection are not published in this repository; ask sales for them.
 
 ## Mac app
 
-A native macOS client for a running Zeus OS server, built with SwiftUI. It talks to the same REST API as the web dashboard, so it shows what the other interfaces show. **Early preview.**
+A native macOS client for a running Zeus OS server, built with SwiftUI. It talks to the same REST API as the web dashboard, so it shows what the other interfaces show. **Early preview.** It requires macOS 27 (Apple silicon). No download is attached to a release in this repository at present.
 
-**Licence key (30-day trial).** The Mac app checks a signed licence key (it starts with `ZYV1.`) on your Mac against a public key built into the app; nothing is sent to Zyvor. A 30-day trial key is free from [sales@zyvor.dev](mailto:sales@zyvor.dev); the trial applies to the paid production licence and support. Enforcement is soft: nothing is disabled when a trial or licence ends, the app only shows its licence status (no key, trial with days left, licensed, expired) at the bottom of the window and under **Zeus > Licence…**.
+**Licence key (30-day trial).** This applies to builds newer than 1.0.0; the 1.0.0 build has no licence screen. The Mac app checks a signed licence key (it starts with `ZYV1.`) on your Mac against a public key built into the app; nothing is sent to Zyvor. A 30-day trial key is free from [sales@zyvor.dev](mailto:sales@zyvor.dev); the trial applies to the paid production licence and support. Enforcement is soft: nothing is disabled when a trial or licence ends, the app only shows its licence status (no key, trial with days left, licensed, expired) at the bottom of the window and under **Zeus > Licence…**.
 
 **What it does today**
 
@@ -256,6 +246,7 @@ Report vulnerabilities privately to **security@zyvor.dev**. See [SECURITY.md](SE
 | Goal | Document |
 |---|---|
 | Customer docs, page by page | [docs/customer](docs/customer/README.md) |
+| Install, upgrade, uninstall | [docs/customer/install.md](docs/customer/install.md) |
 | Getting started | [docs/customer/getting-started.md](docs/customer/getting-started.md) |
 | Admin basics | [docs/customer/admin-basics.md](docs/customer/admin-basics.md) |
 | Enterprise SSO | [docs/customer/enterprise-sso.md](docs/customer/enterprise-sso.md) |

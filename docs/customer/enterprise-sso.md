@@ -41,35 +41,40 @@ fallback — the login screen shows a toggle between the two, not a hidden URL.
    settings → General) for a lab/demo setup, or put real TLS in front of Keycloak for
    production.
 
-4. **Deploy Zeus OS pointed at it:**
+4. **Point Zeus OS at it.** Put the settings in a values file (keep it private: it holds the client secret):
 
-   ```bash
-   cp contrib/zyvorai-oidc-keycloak.env.example my-oidc.env   # edit issuer/client-id for your realm
-   set -a && source my-oidc.env && set +a
-   ZEUS_OS_OIDC_CLIENT_SECRET='<secret from Keycloak Credentials tab>' \
-     ./scripts/deploy-remote.sh <HOST> <SSH_USER> --with-oidc
+   ```yaml
+   # oidc-values.yaml
+   config:
+     authMode: oidc
+     oidc:
+       issuer: "https://keycloak.example.com/realms/zeus"
+       clientId: "zeus-os"
+       clientSecret: "<secret from the Keycloak Credentials tab>"
+       redirectUri: "https://<zeus-host>:30050/api/v1/auth/oidc/callback"
+       groupAdmin: "zeus-os-admins"
+       groupEditor: "zeus-os-editors"
    ```
 
-   `--with-oidc` writes a Helm values file (not `--set`, since client secrets can contain
-   characters `--set` mishandles) setting `config.authMode: oidc` and the full
-   `config.oidc.*` block, including `groupAdmin`/`groupEditor` for role mapping. It survives
-   the next `helm upgrade` since deploys always pass `--reuse-values`.
+   ```bash
+   helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
+     --namespace zeus-os --reuse-values -f oidc-values.yaml
+   ```
 
 5. **Verify**: `GET /api/v1/auth/config` should return `mode: "oidc"`, `localFallback: true`,
    and an `oidc` block echoing your issuer/client-id/redirect-uri. Then a real browser login
    — click **Continue with OpenID Connect** on the sign-in screen.
 
-Manual env-var reference (no deploy script): [Enterprise auth & tenancy](admin-basics.md)
-links to the full `ENTERPRISE_AUTH_TENANCY.md` table (`ZEUS_OS_AUTH=oidc`,
+Server environment variables behind these values: `ZEUS_OS_AUTH=oidc`,
 `ZEUS_OS_OIDC_ISSUER`, `ZEUS_OS_OIDC_CLIENT_ID`, `ZEUS_OS_OIDC_CLIENT_SECRET`,
 `ZEUS_OS_OIDC_REDIRECT_URI`, `ZEUS_OS_OIDC_SCOPES`, `ZEUS_OS_OIDC_GROUPS_CLAIM`,
-`ZEUS_OS_OIDC_GROUP_ADMIN`, `ZEUS_OS_OIDC_GROUP_EDITOR`).
+`ZEUS_OS_OIDC_GROUP_ADMIN`, `ZEUS_OS_OIDC_GROUP_EDITOR`.
 
 ## Option B — LDAP / Active Directory instead
 
 Zeus OS also speaks LDAP directly (`ZEUS_OS_AUTH=ldap`) if your organization uses Active
 Directory rather than an OIDC IdP — see [Admin basics](admin-basics.md) for the resolution
-order and `ENTERPRISE_AUTH_TENANCY.md` for the LDAP variable table. Local admin stays
+order; set the chart's `config.authMode: ldap` and `config.ldap.*` values. Local admin stays
 available as break-glass here too.
 
 ## Option C — Local admin only (no IdP)
@@ -93,5 +98,4 @@ reference a Secret via `config.localAuth.adminPasswordSecretRef`). See
 
 - [Admin basics](admin-basics.md) — ports, deploy, local admin password, TLS
 - [Getting Started](getting-started.md)
-- Engineering mirror (same content, repo docs tree): [`ENTERPRISE_AUTH_TENANCY.md`](https://github.com/zyvorai/zeus-os/blob/main/docs/ENTERPRISE_AUTH_TENANCY.md#wiring-a-real-oidc-provider-keycloak-example)
 - Sales / managed deploys: [zyvor.dev](https://zyvor.dev) · [sales@zyvor.dev](mailto:sales@zyvor.dev)

@@ -3,6 +3,7 @@
 The visual control plane for KubeVirt virtual machines and Kubernetes infrastructure.
 
 - [Every feature, one by one](FEATURES.md)
+- [Install, upgrade and uninstall](customer/install.md)
 - [Getting started](customer/getting-started.md)
 - [Using the dashboard](customer/using-the-dashboard.md)
 - [Admin basics](customer/admin-basics.md)

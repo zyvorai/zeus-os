@@ -43,12 +43,12 @@
         <h1>Zeus <span>OS</span></h1>
         <div class="sub">Admin Basics</div>
         <div class="tagline">Visual day-2 control plane for KubeVirt and Kubernetes</div>
-        <div class="badge">2026-10-21</div>
+        <div class="badge">2026-12-04</div>
         <div class="foot">zyvor.dev · Confidential — for licensed customers</div>
       </section>
 <main>
 <p>Platform-facing configuration for Zeus OS. Operators using the UI day-to-day can skip this unless asked to verify URL, TLS, or auth.</p>
-<p>For the full env-var and production checklist, see <a href="../handbook/admin-configuration.md">Handbook — Administration &amp; Configuration</a>.</p>
+<p>For prerequisites, upgrade and uninstall, see the install guide.</p>
 <h2>Ports customers care about</h2>
 <table>
 <thead>
@@ -85,26 +85,8 @@
 </tr>
 </tbody></table>
 <p>Zeus itself listens on <strong>5050</strong> (plus optional console proxy). Give customers the <strong>ingress or NodePort URL</strong>, not internal ClusterIP addresses.</p>
-<h2>Fastest production-style deploy</h2>
-<pre><code class="language-bash"># On a machine with kubeconfig + KubeVirt already installed
-./scripts/deploy-remote.sh &lt;HOST&gt; &lt;SSH_USER&gt; --k3s
-# → https://&lt;HOST&gt;:30050
-</code></pre>
-<p>Air-gapped: <a href="../AIR_GAPPED_INSTALL.md">AIR_GAPPED_INSTALL.md</a>. Helm profiles: <a href="../HELM_VALUES_PROFILES.md">HELM_VALUES_PROFILES.md</a>.</p>
-<h3>From a binary bundle (no git clone, no build tools)</h3>
-<p>If you received a <code>zeus-os-&lt;version&gt;-linux-amd64.tar.gz</code> bundle (built via
-<code>scripts/package-binary-remote.sh</code>), it ships the Helm chart plus a script that builds a
-runtime image from the bundle&#39;s own binaries — no source tree, no cargo/npm:</p>
-<pre><code class="language-bash">tar xzf zeus-os-*-linux-amd64.tar.gz &amp;&amp; cd zeus-os-*-linux-amd64
-./install-cluster.sh                                          # KubeVirt/CDI/Cilium prereqs
-./install-to-kubernetes.sh --registry &lt;your-registry&gt;/zeus-os --push
-./apply-cluster-network.sh
-</code></pre>
-<p><code>install-to-kubernetes.sh --help</code> shows namespace/release/dry-run options, and a local
-single-node cluster (kind/k3s/minikube) sharing the build daemon&#39;s image store can skip
-<code>--push</code> entirely. Note: an image built this way lacks the <code>helm</code> CLI the full-source
-<code>web/Dockerfile</code> bundles — the in-app /helm repo/install UI won&#39;t work; use <code>web/Dockerfile</code>
-instead if you need it. Browser-VNC assets and GuestKit agent binaries are included.</p>
+<h2>Deploy</h2>
+<p>Install with the Helm chart: Install, upgrade and uninstall. Without outbound internet: Air-gapped install.</p>
 <h2>Authentication (what to enable)</h2>
 <p>Resolution order on the server:</p>
 <ol>
@@ -112,7 +94,7 @@ instead if you need it. Browser-VNC assets and GuestKit agent binaries are inclu
 <li><code>ZEUS_OS_API_KEY</code> — static bearer for API</li>
 <li><code>ZEUS_OS_AUTH=local|ldap|saml|oidc</code> — interactive login</li>
 </ol>
-<p>Enterprise detail: <a href="../ENTERPRISE_AUTH_TENANCY.md">ENTERPRISE_AUTH_TENANCY.md</a>.</p>
+<p>Enterprise detail: Enterprise SSO.</p>
 <p>When <code>ldap</code>/<code>saml</code>/<code>oidc</code> is set, the local admin account stays available as a break-glass
 fallback automatically — the login screen shows an explicit toggle to pick between the directory/
 SSO method and the local admin account, rather than requiring the operator to know a hidden URL.</p>
@@ -124,26 +106,11 @@ SSO method and the local admin account, rather than requiring the operator to kn
 </ul>
 <h3>Local admin password</h3>
 <p>The built-in local admin account always uses a password you choose at install time. The Helm
-chart refuses to install without one, and the binary bundle generates a random one.</p>
-<p>How it is set differs by install path:</p>
-<table>
-<thead>
-<tr>
-<th>Install path</th>
-<th>Behavior</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Helm chart</td>
-<td><strong>Refuses to install</strong> unless <code>config.localAuth.adminPassword</code> or <code>config.localAuth.adminPasswordSecretRef</code> is set (<code>config.localAuth.allowDefaultPassword=true</code> exists for throwaway dev clusters only)</td>
-</tr>
-<tr>
-<td>Binary bundle (<code>scripts/package-binary-remote.sh</code>)</td>
-<td>Generates a <strong>random</strong> strong password automatically unless <code>ZEUS_OS_LOCAL_ADMIN_PASSWORD</code> is set in the bundle&#39;s env file — does <strong>not</strong> fall back to a fixed default</td>
-</tr>
-</tbody></table>
+chart refuses to install without one.</p>
+<p>The chart <strong>refuses to install</strong> unless <code>config.localAuth.adminPassword</code> or <code>config.localAuth.adminPasswordSecretRef</code> is set (<code>config.localAuth.allowDefaultPassword=true</code> exists for throwaway dev clusters only).</p>
 <p>Set your own password at install time (Helm):</p>
-<pre><code class="language-bash">helm upgrade --install zeus-os ./chart --set config.localAuth.adminPassword=&quot;a-real-password&quot;
+<pre><code class="language-bash"># add to the install command in the install guide:
+#   --set-string config.localAuth.adminPassword=&quot;a-real-password&quot;
 # or reference an existing Secret instead of inlining the password:
 # --set config.localAuth.adminPasswordSecretRef.name=zeus-os-local-auth
 </code></pre>
@@ -188,7 +155,7 @@ export ZEUS_OS_TLS_KEY=/path/to/key.pem
 <li>Correct HTTPS URL (and the port that is <em>not</em> GuestKit/Machina).</li>
 <li>Login instructions for your auth mode.</li>
 <li>Link to this customer package: <code>docs/customer/README.md</code> (or the PDF set).</li>
-<li>Optional: Feature Guide PDF for capability overview.</li>
+<li>Optional: the feature list.</li>
 </ol>
 <h2>Health checks</h2>
 <pre><code class="language-bash">curl -sk -o /dev/null -w &quot;%{http_code}\n&quot; https://&lt;host&gt;:30050/api/v1/health
@@ -196,11 +163,124 @@ kubectl -n zeus-os get pods,svc   # namespace may differ per chart
 </code></pre>
 <h2>Related</h2>
 <ul>
-<li><a href="getting-started.md">Getting Started</a> — operator path after URL works</li>
-<li><a href="enterprise-sso.md">Enterprise SSO / OIDC</a> — Keycloak and generic OIDC</li>
-<li><a href="../CUSTOMER_ACCESS_RUNBOOK.md">CUSTOMER_ACCESS_RUNBOOK.md</a> — example access notes</li>
-<li><a href="../handbook/README.md">Handbook README</a></li>
+<li>Getting Started — operator path after URL works</li>
+<li>Enterprise SSO / OIDC — Keycloak and generic OIDC</li>
+<li>Install, upgrade and uninstall</li>
 </ul>
+<hr>
+<p>This page covers the Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code>, version 0.3.0, the only chart version published so far.</p>
+<h2>Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A Kubernetes cluster with <strong>amd64</strong> nodes</td>
+<td>The published image <code>ghcr.io/zyvorai/zeus-os-web:0.3.0</code> is built for <code>linux/amd64</code> only. There is no arm64 image.</td>
+</tr>
+<tr>
+<td><a href="https://kubevirt.io">KubeVirt</a>, in phase <code>Deployed</code></td>
+<td>Zeus OS operates KubeVirt; it does not install it. Tested on a single-node k3s cluster with KubeVirt v1.10.0.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kubevirt/containerized-data-importer">CDI</a></td>
+<td>For importing and uploading disk images. Tested with CDI v1.67.0.</td>
+</tr>
+<tr>
+<td>A StorageClass</td>
+<td>For VM disks, and for the Zeus OS data volume (see below).</td>
+</tr>
+<tr>
+<td><code>helm</code> 3.8 or later and <code>kubectl</code></td>
+<td>3.8 is the first Helm release with OCI chart support on by default.</td>
+</tr>
+<tr>
+<td>Permission to create cluster-wide roles</td>
+<td>The chart installs a ClusterRole and a ClusterRoleBinding.</td>
+</tr>
+<tr>
+<td>Network access to <code>ghcr.io</code></td>
+<td>Or mirror the chart and image first: Air-gapped install.</td>
+</tr>
+</tbody></table>
+<p>The pod requests 100m CPU and 128Mi of memory and is limited to 500m and 256Mi.</p>
+<p>Optional: a CSI VolumeSnapshotClass (VM snapshots that include disks), Velero (backups), Prometheus (history), Cilium, and an OIDC, SAML or LDAP provider.</p>
+<p>Check the cluster before installing:</p>
+<pre><code class="language-bash">kubectl get nodes -L kubernetes.io/arch
+kubectl get kubevirt -A
+kubectl get crd datavolumes.cdi.kubevirt.io
+kubectl get storageclass
+</code></pre>
+<h2>What you can download today</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Available</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Helm chart <code>oci://ghcr.io/zyvorai/charts/zeus-os</code> 0.3.0</td>
+<td>Yes, public</td>
+</tr>
+<tr>
+<td>Container image <code>ghcr.io/zyvorai/zeus-os-web</code> 0.3.0 (web dashboard and API)</td>
+<td>Yes, public, amd64</td>
+</tr>
+<tr>
+<td>Linux binary bundle, Mac app DMG</td>
+<td>Not attached to a release in this repository at present. Ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>.</td>
+</tr>
+<tr>
+<td>Terminal UI (<code>zeus-os</code>) and CLI (<code>zeus-os-cli</code>)</td>
+<td><strong>Not published.</strong> The image and the 0.3.0 binary bundle contain only the web server, <code>zeus-os-web</code>. Ask <a href="mailto:sales@zyvor.dev">sales@zyvor.dev</a>. Everything else on this page works without them.</td>
+</tr>
+</tbody></table>
+<p>There are no signatures or SBOM files for the chart or image yet.</p>
+<h2>Install</h2>
+<pre><code class="language-bash">helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
+  --namespace zeus-os --create-namespace \
+  --set config.dataVolumeType=pvc \
+  --set-string config.localAuth.adminPassword=&#39;YOUR_PASSWORD&#39;
+</code></pre>
+<p><code>config.dataVolumeType=pvc</code> keeps users, sessions, tokens and history on a PersistentVolumeClaim (<code>zeus-os-data</code>, 5Gi, default StorageClass; set <code>config.dataVolumeStorageClass</code> to choose another). Keep it: with the 0.3.0 chart&#39;s default (<code>hostPath</code>) the server cannot write to its data directory on a fresh node, fails with <code>Permission denied</code> while creating the user store, and does not start.</p>
+<p>Verify and open the dashboard:</p>
+<pre><code class="language-bash">kubectl -n zeus-os rollout status deployment/zeus-os
+kubectl -n zeus-os port-forward svc/zeus-os 5050
+# open https://localhost:5050 and sign in as admin
+</code></pre>
+<p>The certificate is self-signed unless you supply one, so the browser warns. For other ways to expose the service and for your own certificate see Admin basics.</p>
+<h2>Upgrade</h2>
+<p>No chart newer than 0.3.0 has been published. When one is:</p>
+<ol>
+<li>Back up Zeus OS state (the data volume above).</li>
+<li>Note the values you set: <code>helm -n zeus-os get values zeus-os</code>.</li>
+<li>Upgrade, keeping them:</li>
+</ol>
+<pre><code class="language-bash">helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version NEW_VERSION \
+  --namespace zeus-os --reuse-values
+kubectl -n zeus-os rollout status deployment/zeus-os
+</code></pre>
+<p><code>--reuse-values</code> also keeps old defaults you never set, so read the release notes of the new version for values that changed.</p>
+<p>What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade between two different versions has not been tested, because only one exists.</p>
+<p>With 0.3.0, the server sets the <code>admin</code> password back to <code>config.localAuth.adminPassword</code> when it starts. If you change that password in the dashboard, update the Helm value too.</p>
+<h2>Uninstall</h2>
+<pre><code class="language-bash">helm uninstall zeus-os --namespace zeus-os
+</code></pre>
+<p>This removes the server and its cluster roles. Your virtual machines, disks and VM snapshots stay; KubeVirt and CDI are not touched.</p>
+<p>Helm deliberately keeps these, so that a reinstall finds its state:</p>
+<ul>
+<li>the PersistentVolumeClaim <code>zeus-os-data</code></li>
+<li>the Secret <code>zeus-os-mfa-secrets</code></li>
+</ul>
+<p>To remove Zeus OS data for good (this cannot be undone):</p>
+<pre><code class="language-bash">kubectl -n zeus-os delete pvc zeus-os-data
+kubectl -n zeus-os delete secret zeus-os-mfa-secrets
+</code></pre>
+<p>If you installed with the <code>hostPath</code> data volume, also delete <code>/var/lib/zeus-os-data</code> on the node. Some features store their settings as ConfigMaps in a <code>zeus-os-system</code> namespace; check it with <code>kubectl -n zeus-os-system get configmap</code>. Delete a namespace only after confirming that it holds no virtual machines or disks you want to keep.</p>
 
 </main>
 </body>
