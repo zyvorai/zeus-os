@@ -10,9 +10,11 @@ This page covers the Helm chart `oci://ghcr.io/zyvorai/charts/zeus-os`, version 
 | [KubeVirt](https://kubevirt.io), in phase `Deployed` | Zeus OS operates KubeVirt; it does not install it. Tested on a single-node k3s cluster with KubeVirt v1.10.0. |
 | [CDI](https://github.com/kubevirt/containerized-data-importer) | For importing and uploading disk images. Tested with CDI v1.67.0. |
 | A StorageClass | For VM disks, and for the Zeus OS data volume (see below). |
-| `helm` 3.8 or later and `kubectl` | 3.8 is the first Helm release with OCI chart support on by default. |
+| `helm` 3.8 or later and `kubectl` | 3.8 is the first Helm release with OCI chart support on by default. Upgrades as written below need 3.14 or later. |
 | Permission to create cluster-wide roles | The chart installs a ClusterRole and a ClusterRoleBinding. |
 | Network access to `ghcr.io` | Or mirror the chart and image first: [Air-gapped install](../AIR_GAPPED_INSTALL.md). |
+
+Commands to install KubeVirt, CDI, the optional snapshot support, `kubectl` and `helm`: [Install the dependencies](https://github.com/zyvorai/zeus-os#install-the-dependencies).
 
 The pod requests 100m CPU and 128Mi of memory and is limited to 500m and 256Mi.
 
@@ -40,11 +42,15 @@ There are no signatures or SBOM files for the chart or image yet.
 
 ## Install
 
+Generate the admin password (needs `openssl`) and install:
+
 ```bash
+ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
 helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
   --namespace zeus-os --create-namespace \
   --set config.dataVolumeType=pvc \
-  --set-string config.localAuth.adminPassword='YOUR_PASSWORD'
+  --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"
+echo "admin password: $ZEUS_ADMIN_PASSWORD"   # store it in your password manager
 ```
 
 `config.dataVolumeType=pvc` keeps users, sessions, tokens and history on a PersistentVolumeClaim (`zeus-os-data`, 5Gi, default StorageClass; set `config.dataVolumeStorageClass` to choose another). Keep it: with the 0.3.0 chart's default (`hostPath`) the server cannot write to its data directory on a fresh node, fails with `Permission denied` while creating the user store, and does not start.
@@ -54,7 +60,7 @@ Verify and open the dashboard:
 ```bash
 kubectl -n zeus-os rollout status deployment/zeus-os
 kubectl -n zeus-os port-forward svc/zeus-os 5050
-# open https://localhost:5050 and sign in as admin
+# open https://localhost:5050 and sign in as admin with the password you generated
 ```
 
 The certificate is self-signed unless you supply one, so the browser warns. For other ways to expose the service and for your own certificate see [Admin basics](admin-basics.md).
@@ -65,15 +71,15 @@ No chart newer than 0.3.0 has been published. When one is:
 
 1. Back up Zeus OS state (the data volume above).
 2. Note the values you set: `helm -n zeus-os get values zeus-os`.
-3. Upgrade, keeping them:
+3. Upgrade, keeping them and taking the new version's defaults for everything else (needs Helm 3.14 or later):
 
 ```bash
 helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version NEW_VERSION \
-  --namespace zeus-os --reuse-values
+  --namespace zeus-os --reset-then-reuse-values
 kubectl -n zeus-os rollout status deployment/zeus-os
 ```
 
-`--reuse-values` also keeps old defaults you never set, so read the release notes of the new version for values that changed.
+Do not use `--reuse-values`: it also keeps old defaults you never set. Upgrading from 0.3.0 that way leaves the cluster-wide Secret read permission (`rbac.helmReleases`, on by default in 0.3.0) in place.
 
 What has been checked: re-running this upgrade on 0.3.0 kept the generated TLS certificate. An upgrade between two different versions has not been tested, because only one exists.
 

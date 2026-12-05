@@ -37,11 +37,11 @@
 
 | Option | How |
 |---|---|
-| **Helm chart** (Kubernetes) | `helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 --set-string config.localAuth.adminPassword=YOUR_PASSWORD`. See the [Quickstart](#quickstart). |
+| **Helm chart** (Kubernetes) | `oci://ghcr.io/zyvorai/charts/zeus-os` 0.3.0. [Install the dependencies](#install-the-dependencies), then follow the [Quickstart](#quickstart). |
 | **Container image** | `ghcr.io/zyvorai/zeus-os-web`, pulled by the chart. Air-gapped clusters: [air-gapped install](docs/AIR_GAPPED_INSTALL.md). |
 | **Mac app** | A native client for a running Zeus OS server; requires macOS 27 on Apple silicon. The download is not attached to a release in this repository at present: ask [sales@zyvor.dev](mailto:sales@zyvor.dev). See the [Mac app guide](docs/macos.md) and [below](#mac-app). |
 
-**Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ and `kubectl` ([full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
+**Requirements:** a Kubernetes cluster with amd64 nodes and [KubeVirt](https://kubevirt.io) (and CDI for image import), `helm` 3.8+ (3.14+ to upgrade) and `kubectl` ([install them](#install-the-dependencies); [full list, upgrade and uninstall](docs/customer/install.md)). Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider.
 
 > **This repository distributes binaries, container images, the Helm chart and documentation, and describes the native [Mac app](#mac-app). It contains no source code.**
 > <a id="status"></a>**Status: preview.** The Helm chart (`oci://ghcr.io/zyvorai/charts/zeus-os`) and the container image (`ghcr.io/zyvorai/zeus-os-web`) are public so you can try it, but there is no signed release yet: no checksums, signatures or SBOM. Watch [Releases](https://github.com/zyvorai/zeus-os/releases). Where a feature is partial, the product and its docs say so.
@@ -133,23 +133,136 @@ Zeus OS uses KubeVirt and CDI custom resources and subresources first, rather th
 
 ### Requirements
 
-- A Kubernetes cluster with [KubeVirt](https://kubevirt.io) (and CDI for image import)
-- `helm` 3.8+ (OCI chart support) and `kubectl`
+- A Kubernetes cluster with **amd64** nodes, [KubeVirt](https://kubevirt.io) (and CDI for image import) and a StorageClass
+- `helm` 3.8+ (OCI chart support; 3.14+ to upgrade) and `kubectl`
 - Optional: Velero, Cilium, PacketWolf / Netra, an OIDC, SAML or LDAP provider
+
+### Install the dependencies
+
+Zeus OS needs a cluster that already runs KubeVirt (it does not install it), plus a few client tools on the machine you install from. Skip whatever you already have. The versions are the ones to use with this guide; permissions and the other prerequisites are listed in [Install, upgrade and uninstall](docs/customer/install.md#prerequisites).
+
+#### Cluster dependencies
+
+| Dependency | Needed for | Version |
+|---|---|---|
+| Kubernetes with **amd64** nodes and a default StorageClass | Everything | Tested on single-node k3s |
+| [KubeVirt](https://kubevirt.io) | Virtual machines | v1.10.0 |
+| [CDI](https://github.com/kubevirt/containerized-data-importer) | Disk import and upload | v1.67.0 |
+| CSI snapshot controller and a VolumeSnapshotClass | Optional: VM snapshots that include disks | external-snapshotter v8.7.1 |
+
+If you have no cluster yet, k3s is the shortest way to a single node: `curl -sfL https://get.k3s.io | sh -` (see [k3s.io](https://k3s.io)).
+
+KubeVirt and CDI (cluster-admin kubeconfig required):
+
+```bash
+KUBEVIRT_VERSION=v1.10.0
+CDI_VERSION=v1.67.0
+
+kubectl create -f "https://github.com/kubevirt/kubevirt/releases/download/${KUBEVIRT_VERSION}/kubevirt-operator.yaml"
+kubectl wait crd/kubevirts.kubevirt.io --for=condition=Established --timeout=2m
+kubectl create -f "https://github.com/kubevirt/kubevirt/releases/download/${KUBEVIRT_VERSION}/kubevirt-cr.yaml"
+
+kubectl create -f "https://github.com/kubevirt/containerized-data-importer/releases/download/${CDI_VERSION}/cdi-operator.yaml"
+kubectl wait crd/cdis.cdi.kubevirt.io --for=condition=Established --timeout=2m
+kubectl create -f "https://github.com/kubevirt/containerized-data-importer/releases/download/${CDI_VERSION}/cdi-cr.yaml"
+
+kubectl -n kubevirt wait kv/kubevirt --for=condition=Available --timeout=15m
+kubectl wait cdi/cdi --for=condition=Available --timeout=10m
+```
+
+On nodes without hardware virtualization (`/dev/kvm`), for testing only, switch KubeVirt to software emulation:
+
+```bash
+kubectl -n kubevirt patch kubevirt kubevirt --type=merge \
+  -p '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
+```
+
+Optional VM snapshots. Skip the first two commands if your distribution already ships the snapshot CRDs and controller. The last command **replaces** the KubeVirt feature gate list (empty on a fresh install); on an existing cluster add `Snapshot` to your list instead. You also need a CSI driver that supports snapshots and a `VolumeSnapshotClass` for it (k3s `local-path` does not).
+
+```bash
+BASE=https://raw.githubusercontent.com/kubernetes-csi/external-snapshotter/v8.7.1
+for f in volumesnapshotclasses volumesnapshotcontents volumesnapshots; do
+  kubectl apply -f "$BASE/client/config/crd/snapshot.storage.k8s.io_$f.yaml"
+done
+kubectl apply -f "$BASE/deploy/kubernetes/snapshot-controller/rbac-snapshot-controller.yaml" \
+  -f "$BASE/deploy/kubernetes/snapshot-controller/setup-snapshot-controller.yaml"
+kubectl -n kubevirt patch kubevirt kubevirt --type=merge \
+  -p '{"spec":{"configuration":{"developerConfiguration":{"featureGates":["Snapshot"]}}}}'
+```
+
+Check the cluster:
+
+```bash
+kubectl get nodes -L kubernetes.io/arch
+kubectl get kubevirt -A
+kubectl get crd datavolumes.cdi.kubevirt.io
+kubectl get storageclass
+```
+
+#### Client tools
+
+`kubectl`, `helm` 3.14 or later, and `openssl`.
+
+Linux (Ubuntu, Debian, Fedora, RHEL and compatible):
+
+```bash
+# packages: use the line for your distribution
+sudo apt-get update && sudo apt-get install -y curl ca-certificates openssl tar   # Ubuntu / Debian
+sudo dnf install -y ca-certificates openssl tar                                   # Fedora / RHEL (curl is preinstalled)
+
+ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
+
+# kubectl (latest stable; keep it within one minor version of your cluster)
+K8S=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
+curl -fsSLO "https://dl.k8s.io/release/${K8S}/bin/linux/${ARCH}/kubectl"
+echo "$(curl -fsSL "https://dl.k8s.io/release/${K8S}/bin/linux/${ARCH}/kubectl.sha256")  kubectl" | sha256sum -c -
+sudo install -m 755 kubectl /usr/local/bin/kubectl
+
+# helm
+HELM=v3.22.1
+curl -fsSLO "https://get.helm.sh/helm-${HELM}-linux-${ARCH}.tar.gz"
+curl -fsSLO "https://get.helm.sh/helm-${HELM}-linux-${ARCH}.tar.gz.sha256sum"
+sha256sum -c "helm-${HELM}-linux-${ARCH}.tar.gz.sha256sum"
+tar -xzf "helm-${HELM}-linux-${ARCH}.tar.gz"
+sudo install -m 755 "linux-${ARCH}/helm" /usr/local/bin/helm
+
+# optional: virtctl, matching your KubeVirt version
+curl -fsSL -o virtctl "https://github.com/kubevirt/kubevirt/releases/download/v1.10.0/virtctl-v1.10.0-linux-${ARCH}"
+sudo install -m 755 virtctl /usr/local/bin/virtctl
+```
+
+macOS ([Homebrew](https://brew.sh); `openssl` is preinstalled):
+
+```bash
+brew install kubectl helm
+brew install virtctl   # optional
+```
+
+### Install Zeus OS
 
 > Preview: the chart and image below are public, but there is no signed release yet (no checksums, signatures or SBOM).
 
 ```bash
 # Kubernetes (Helm, OCI). The chart pulls ghcr.io/zyvorai/zeus-os-web and wires up cluster access.
-helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 --set-string config.localAuth.adminPassword=YOUR_PASSWORD
+ZEUS_ADMIN_PASSWORD="$(openssl rand -hex 16)"
+helm install zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 \
+  --namespace zeus-os --create-namespace \
+  --set config.dataVolumeType=pvc \
+  --set-string config.localAuth.adminPassword="$ZEUS_ADMIN_PASSWORD"
+echo "admin password: $ZEUS_ADMIN_PASSWORD"   # store it in your password manager
+kubectl -n zeus-os rollout status deployment/zeus-os
 ```
 
-The chart refuses to install without an admin password: set one as above, or point `config.localAuth.adminPasswordSecretRef` at a Secret.
+Keep `config.dataVolumeType=pvc`: with the 0.3.0 chart's default (`hostPath`) the server does not start on a fresh node. The chart refuses to install without an admin password: set one as above, or point `config.localAuth.adminPasswordSecretRef` at a Secret.
+
+**First sign-in:** open the dashboard as shown below and sign in as `admin` with the password you generated. If you lost it, `helm -n zeus-os get values zeus-os` shows the value you passed; 0.3.0 sets the `admin` password back to that value every time it starts.
+
+**Upgrade:** use `--reset-then-reuse-values` (Helm 3.14+), not `--reuse-values`: see [Upgrade](docs/customer/install.md#upgrade).
 
 The dashboard serves **HTTPS** out of the box. The chart generates a self-signed certificate (valid ten years, reused on upgrade), so browsers warn until you bring your own:
 
 ```bash
-kubectl port-forward svc/zeus-os 5050          # then open https://localhost:5050 and sign in as admin
+kubectl -n zeus-os port-forward svc/zeus-os 5050   # then open https://localhost:5050 and sign in as admin
 --set service.type=NodePort                     # or reach it from outside the cluster
 --set tls.secretName=my-cert                    # your own certificate (a Secret with tls.crt / tls.key)
 --set 'tls.hosts[0]=zeus.example.com'           # extra names in the generated certificate
@@ -157,7 +270,7 @@ kubectl port-forward svc/zeus-os 5050          # then open https://localhost:505
 --set tls.selfSigned=false                      # plain HTTP, only behind something that terminates TLS
 ```
 
-Authentication is on by default; `ZEUS_OS_NO_AUTH=1` is for a local trial only. Requires a Kubernetes cluster with KubeVirt.
+The `--set` lines above are options to add to the install command. Authentication is on by default.
 
 | Next | Read |
 |---|---|
