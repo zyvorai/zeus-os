@@ -93,7 +93,7 @@ Namespaces may be labeled `zeus-os.io/tenant=<id>`. List APIs filter by tenant f
 ## Health checks
 
 ```bash
-curl -sk -o /dev/null -w "%{http_code}\n" https://<host>:30050/api/v1/health
+curl -sk -o /dev/null -w "%{http_code}\n" https://<host>:30050/health
 kubectl -n zeus-os get pods,svc   # namespace may differ per chart
 ```
 

@@ -51,7 +51,7 @@ Wire into Zeus (example):
 TOKEN=$(ssh <user>@<host> 'cat ~/.kryton/lab.token')
 kubectl -n zeus-os create secret generic zeus-os-kryton-apikey \
   --from-literal=api-key="$TOKEN" --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 -n zeus-os --reuse-values \
+helm upgrade zeus-os oci://ghcr.io/zyvorai/charts/zeus-os --version 0.3.0 -n zeus-os --reset-then-reuse-values \
   --set-string config.krytonUrl=http://<host>:9088 \
   --set-string config.krytonApiKeySecretName=zeus-os-kryton-apikey \
   --set-string config.krytonProject=default \

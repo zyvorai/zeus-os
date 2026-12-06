@@ -50,7 +50,7 @@ helm install zeus-os ./zeus-os-0.3.0.tgz --namespace zeus-os --create-namespace 
 ```bash
 kubectl -n zeus-os rollout status deployment/zeus-os
 kubectl -n zeus-os port-forward svc/zeus-os 5050 &
-curl -k https://localhost:5050/api/v1/health
+curl -k https://localhost:5050/health
 ```
 
 PacketWolf and migration engines are optional; the dashboard degrades gracefully when engines are unreachable.
